@@ -1,6 +1,5 @@
 package com.leonardo.apptreino.domain
 
-import com.leonardo.apptreino.data.ExerciseCatalog
 import com.leonardo.apptreino.data.GymState
 import com.leonardo.apptreino.data.model.CatalogExercise
 import com.leonardo.apptreino.data.model.SetLog
@@ -75,13 +74,13 @@ object EvolutionCalculator {
             .filter { it.key.studentId == studentId }
             .map { it.catalogId }
             .toSet()
-        return ExerciseCatalog.all
+        return state.catalog
             .filter { it.id in catalogIds }
             .mapNotNull { evolutionOf(state, studentId, it.id) }
     }
 
     fun evolutionOf(state: GymState, studentId: String, catalogId: String): ExerciseEvolution? {
-        val exercise = ExerciseCatalog.find(catalogId) ?: return null
+        val exercise = state.exercise(catalogId) ?: return null
         val metric = metricOf(exercise)
         val sessions = state.exerciseLogs.values
             .filter { it.key.studentId == studentId && it.catalogId == catalogId && it.sets.isNotEmpty() }

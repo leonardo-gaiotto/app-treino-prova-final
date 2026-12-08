@@ -2,184 +2,184 @@
 
 ## Objetivo do aplicativo
 
-O **AppTreino** conecta o personal trainer (**coach**) aos seus **alunos**. O coach monta o treino
-de cada aluno, escolhendo os exercícios em um catálogo com vídeos do YouTube, e acompanha a
-evolução das cargas semana a semana. O aluno abre o app na academia, vê o treino do dia, assiste ao
-vídeo de execução de cada exercício e **registra cada série** (repetições e carga). O app compara o
-que foi feito com o que o coach pediu.
+O **AppTreino** conecta o personal trainer (**coach**) aos seus **alunos**.
 
-- Android nativo em **Kotlin**, com **Views e layouts XML** (sem Jetpack Compose)
-- Material Design 3, com tema escuro por padrão e destaque verde-limão
-- Dados de demonstração (mocks) em memória, **sem API e sem banco de dados**
+- O **coach** cadastra alunos, monta o treino de cada um escolhendo exercícios em um catálogo com
+  vídeos do YouTube e acompanha a evolução das cargas semana a semana.
+- O **aluno** abre o app na academia, vê o treino do dia, assiste ao vídeo de execução e
+  **registra cada série** (repetições e carga). O app compara o que foi feito com o que o coach
+  pediu.
+
+Detalhes técnicos:
+
+- Android nativo em **Kotlin**, com a interface **100% em Jetpack Compose** (nenhum layout XML).
+- **Navigation 3** em uma única Activity (`MainActivity`).
+- Material Design 3, com tema escuro por padrão e destaque verde-limão.
+- Os dados ficam salvos no próprio aparelho, em arquivos JSON gravados com **kotlinx.serialization**.
+- **Não usa API, não precisa de login e não tem nenhuma chave ou senha.**
 
 ---
 
-## Como rodar o projeto localmente
+## Pré-requisitos
 
-### Pré-requisitos
-- **Android Studio 2026.1.4 ou mais recente**. O projeto usa o Android Gradle Plugin 9.4.1 e o
-  Gradle 9.6.0, que o próprio projeto baixa pelo *Gradle Wrapper*.
-- **Android SDK Platform 37** (Android 17). Se não estiver instalado, o Android Studio oferece a
-  instalação ao sincronizar o projeto (*Tools › SDK Manager*).
-- **Internet na primeira compilação**, para baixar o Gradle e as bibliotecas, e no app, para
-  carregar as miniaturas dos vídeos.
-- O Gradle roda com o **JDK 25**, que já vem embutido no Android Studio. Se a máquina não tiver um
-  JDK 25, o Gradle baixa um automaticamente (configurado em `gradle/gradle-daemon-jvm.properties`).
+| O quê | Versão | Observação |
+|---|---|---|
+| **Android Studio** | **2026.1.4** ou mais recente | O projeto usa o Android Gradle Plugin 9.4.1 |
+| **Android SDK Platform** | **37.1** (Android 17 QPR) | O Compose 1.13 exige compilar com a API 37.1. Se faltar, instale em *Tools › SDK Manager* ou aceite a instalação sugerida no *Sync* |
+| **JDK** | 25 (Gradle) / 17 (bytecode) | Já vem embutido no Android Studio. Se não houver JDK 25, o Gradle baixa um sozinho (`gradle/gradle-daemon-jvm.properties`) |
+| **Gradle** | 9.6.0 | Baixado automaticamente pelo *Gradle Wrapper* (`gradlew`) |
+| **Internet** | | Na primeira compilação (Gradle e bibliotecas) e no app (miniaturas dos vídeos) |
+| **Aparelho** | Android 8.0 (API 26) ou mais novo | Emulador ou celular com depuração USB |
+
+> **Credenciais:** o projeto **não usa** chaves de API, senhas nem nenhuma outra credencial, então
+> **não existe** `secrets.properties` para configurar. Mesmo assim, `secrets.properties`,
+> `local.properties` e arquivos de assinatura (`*.jks`, `*.keystore`) estão no `.gitignore` por
+> segurança.
+
+---
+
+## Como compilar e executar localmente
 
 ### Opção 1: Android Studio (recomendado)
 1. Clone o repositório:
    ```bash
-   git clone https://github.com/leonardo-gaiotto/AppTreino.git
+   git clone https://github.com/leonardo-gaiotto/app-treino-prova-final.git
    ```
-2. No Android Studio: **File › Open** e selecione a pasta `AppTreino`.
-3. Aguarde o **Gradle Sync** terminar. Na primeira vez ele baixa as dependências.
-4. Escolha um emulador ou um celular com a depuração USB ativada e clique em **Run ▶**
-   (configuração `app`).
+2. No Android Studio, use **File › Open** e selecione a pasta `app-treino-prova-final`.
+3. Aguarde o **Gradle Sync** terminar. Na primeira vez ele baixa as dependências e pode pedir
+   para instalar o SDK 37.1.
+4. Escolha um emulador ou um celular e clique em **Run ▶** (configuração `app`).
+
+O `local.properties`, com o caminho do Android SDK, é criado automaticamente pelo Android Studio.
+Não é preciso alterar nenhum arquivo do projeto.
 
 ### Opção 2: linha de comando
-Com o Android SDK instalado e a variável `ANDROID_HOME` apontando para ele. O Android Studio
-também cria o arquivo `local.properties` com esse caminho automaticamente.
+É preciso ter o Android SDK instalado e o `local.properties` (com `sdk.dir=...`) ou a variável
+`ANDROID_HOME` apontando para ele.
 
 ```bash
 # Windows (PowerShell)
-.\gradlew.bat testDebugUnitTest assembleDebug
+.\gradlew.bat assembleDebug
 
 # macOS / Linux
-./gradlew testDebugUnitTest assembleDebug
+./gradlew assembleDebug
 ```
 
-O APK fica em `app/build/outputs/apk/debug/app-debug.apk` e pode ser instalado com
-`adb install -r app/build/outputs/apk/debug/app-debug.apk`.
+O APK fica em `app/build/outputs/apk/debug/app-debug.apk`. Para instalar:
 
-### Usando o app
-- O app abre no **modo Aluno** (Leonardo): abas **Hoje**, **Semana** e **Perfil**.
-- Para ver o **modo Coach**, vá em **Perfil › Usar o app como › Coach**: aparecem as abas
+```bash
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+---
+
+## Usando o app
+
+- Na **primeira abertura**, o app mostra a tela de carregamento e cria os dados de demonstração:
+  5 alunos, treinos e cerca de 6 semanas de histórico. Esses dados vêm de
+  `app/src/main/assets/data/*.json`.
+- O app abre no **modo Aluno** (Leonardo), com as abas **Hoje**, **Semana** e **Perfil**.
+- Para ver o **modo Coach**, vá em **Perfil › Usar o app como › Coach**. Aparecem as abas
   **Alunos** e **Perfil**.
-- Os dados ficam só na memória. Ao fechar o app, tudo volta ao estado de demonstração (também dá
-  para restaurar em **Perfil › Restaurar dados de demonstração**).
+- Tudo o que é registrado ou alterado é **salvo no aparelho** e continua lá ao reabrir o app.
+- A **Área de demonstração** do Perfil serve para ver cada estado da interface:
+  - **Recarregar dados** mostra a tela de carregamento;
+  - **Simular erro ao carregar** mostra a tela de erro, com o botão **Tentar novamente**;
+  - **Restaurar dados de demonstração** volta tudo ao estado inicial.
 
----
-
-## Bibliotecas externas
-
-Todas vêm dos repositórios públicos Google Maven e Maven Central e estão declaradas em
-`gradle/libs.versions.toml`.
-
-| Biblioteca | Versão | Para que serve no app |
-|---|---|---|
-| **AndroidX Core KTX** (`androidx.core:core-ktx`) | 1.19.1 | Extensões Kotlin para APIs do Android (ex.: `isVisible`, `updatePadding`, tratamento de *window insets* no edge-to-edge) |
-| **AndroidX Core SplashScreen** (`androidx.core:core-splashscreen`) | 1.2.0 | Splash screen oficial, compatível com versões antigas do Android |
-| **AndroidX AppCompat** (`androidx.appcompat:appcompat`) | 1.8.0 | Base das Activities (`AppCompatActivity`) e troca entre tema claro e escuro |
-| **AndroidX Activity KTX** (`androidx.activity:activity-ktx`) | 1.13.0 | `enableEdgeToEdge()`, `by viewModels()`, botão voltar (`OnBackPressedCallback`) e Activity Result API (catálogo → editor) |
-| **AndroidX Fragment KTX** (`androidx.fragment:fragment-ktx`) | 1.9.1 | Fragments das abas e dos formulários, `activityViewModels()` e Fragment Result API |
-| **AndroidX Lifecycle** (`lifecycle-runtime-ktx` e `lifecycle-viewmodel-ktx`) | 2.11.0 | `ViewModel` (sobrevive à rotação), `SavedStateHandle` e `repeatOnLifecycle` (só atualiza a tela quando ela está visível) |
-| **Kotlin Coroutines** (via Lifecycle) | — | `StateFlow` e `combine`: o repositório publica o estado e as telas reagem às mudanças |
-| **AndroidX RecyclerView** (`androidx.recyclerview:recyclerview`) | 1.4.0 | Todas as listas, com `ListAdapter` + `DiffUtil` e arrastar para reordenar (`ItemTouchHelper`) |
-| **AndroidX ViewPager2** (`androidx.viewpager2:viewpager2`) | 1.1.0 | Abas deslizantes do painel do aluno (Resumo, Treinos, Evolução) |
-| **Material Components** (`com.google.android.material:material`) | 1.14.0 | Componentes Material 3: Bottom Navigation, cards, botões, chips, campos de texto, abas, bottom sheets, diálogos e Snackbar |
-| **Coil 3** (`io.coil-kt.coil3:coil`) | 3.6.3 | Download, cache e exibição das miniaturas dos vídeos do YouTube |
-| **Coil Network OkHttp** (`io.coil-kt.coil3:coil-network-okhttp`) | 3.6.3 | Camada de rede do Coil (usa o OkHttp para baixar as imagens) |
-| **JUnit 4** (`junit:junit`) — só testes | 4.13.2 | Testes unitários que rodam no computador, sem emulador |
-
-Plugins de build: **Android Gradle Plugin 9.4.1** e **Kotlin 2.4.20**. O plugin Kotlin é declarado
-só para fixar a versão do compilador; o AGP 9 já traz o Kotlin embutido.
-
-Nenhuma biblioteca de gráficos foi usada: o gráfico de evolução (`LoadChartView`) é desenhado à mão
-com `Canvas`.
-
----
-
-## Funcionalidades
-
-O modo é escolhido no **Perfil** (seletor **Aluno | Coach**) e muda as abas da Bottom Navigation.
-
-| Modo | Abas | Para quê |
-|---|---|---|
-| **Aluno** (padrão) | Hoje · Semana · Perfil | Seguir o treino do dia e registrar as séries |
-| **Coach** | Alunos · Perfil | Acompanhar os alunos, montar treinos e ver a evolução |
-
-O aluno do modo Aluno (**Leonardo**) é um dos 5 alunos do coach. Os dois modos leem o **mesmo
-repositório**, então o que o Leonardo registra aparece na hora na evolução dele no painel do
-coach, e o que o coach muda no treino dele aparece na hora nas abas Hoje e Semana.
-
-### Modo Aluno
-- **Hoje**: treino do dia, progresso (exercícios + cardio) e cards de exercício e de cardio.
-- **Detalhe do exercício**: vídeo, prescrição do coach, observação, passo a passo, erros comuns e o
-  **registro das séries**:
-  - cada série vem com o valor do coach; o aluno ajusta com − / + e toca em ✓;
-  - selos mostram se ficou **acima**, **no alvo** ou **abaixo** do previsto;
-  - com todas as séries registradas, o exercício fica **feito automaticamente**.
-- **Semana**: os 7 dias com o treino e o progresso de cada um.
-
-### Modo Coach
-- **Alunos**: 5 alunos mockados, **busca por nome** e **cadastro** de aluno com validação.
-- **Painel do aluno**, com três abas:
-  - **Resumo**: semana, sequência de treinos e dados físicos (com IMC);
-  - **Treinos**: criar, editar e excluir;
-  - **Evolução**: gráfico e histórico de cada exercício, com cerca de 6 semanas de dados mockados.
-- **Editor de treino**:
-  - nome e dias da semana (chips); cada dia tem no máximo **um** treino;
-  - exercícios do **catálogo** (29 exercícios, busca + filtro por grupo muscular), com vídeo e
-    miniatura automáticos;
-  - séries, repetições, carga, descanso e observação para cada exercício; dá para reordenar e remover;
-  - cardio (esteira, bicicleta, elíptico, escada, corda, remo);
-  - validações: nome, dia, conteúdo e valores não negativos.
-
----
-
-## Onde está cada requisito da disciplina
-
-| Requisito | Onde |
+### Telas
+| Tela | O que faz |
 |---|---|
-| Views (TextView, ImageView, Space) e ViewGroups (LinearLayout, FrameLayout, RecyclerView) em XML | Todos os `app/src/main/res/layout/*.xml` |
-| Duas telas principais | `ui/main/MainActivity.kt` (abas) e `ui/exercise/ExerciseDetailActivity.kt` |
-| **Intent explícita** entre as telas principais | `ExerciseDetailActivity.newIntent()`, chamada em `TodayFragment.openExerciseDetail()` |
-| Intent explícita nas telas novas | `newIntent()` de `StudentFormActivity`, `StudentDashboardActivity`, `ExerciseHistoryActivity` e `WorkoutEditorActivity`; `ExerciseCatalogActivity.PickExercise` (Activity Result API) |
-| **ListAdapter + DiffUtil** | `TodayAdapter` (3 tipos de item + atualização parcial por *payload*), `WeekDayAdapter`, `SetLogAdapter`, `StudentAdapter`, `WorkoutCardAdapter`, `EvolutionAdapter`, `SessionAdapter`, `CatalogAdapter`, `EditorCardioAdapter` |
-| **ViewBinding** | `buildFeatures.viewBinding = true`; nos Fragments o binding é zerado em `onDestroyView()` |
-| **Ciclo de vida** | `repeatOnLifecycle(STARTED)` em todas as telas; ViewModels sobrevivem à rotação |
-| **Data classes imutáveis** | `data/model/*`: só `val` e listas somente leitura; cada mudança cria um novo `GymState` |
-| **Mocks, sem API e sem banco** | `data/MockData.kt` e `data/ExerciseCatalog.kt`; o `GymRepository` guarda tudo em memória |
-| Textos, cores e dimensões em resources | `values/strings.xml`, `colors.xml` (+ `values-night`), `dimens.xml`, `styles.xml` |
+| **Início** (abas Hoje, Semana, Alunos, Perfil) | Treino do dia com progresso, visão da semana, lista de alunos com busca, perfil e preferências |
+| **Detalhe do exercício** | Vídeo, prescrição do coach e **registro das séries** com − / + e ✓, comparando com o previsto |
+| **Cadastro de aluno** | Formulário validado (nome, objetivo, idade, peso, altura e observação opcional), com cálculo de IMC |
+| **Painel do aluno** | Abas Resumo, Treinos e Evolução (gráficos de carga por exercício) |
+| **Histórico do exercício** | Números principais, gráfico com grade e todas as sessões |
+| **Editor de treino** | Nome, dias da semana, exercícios (reordenar, editar, remover) e cardio, com validação |
+| **Catálogo de exercícios** | 29 exercícios, com busca por nome e filtro por grupo muscular; devolve o escolhido ao editor |
+
+---
+
+## Onde está cada requisito do trabalho
+
+| Requisito | Onde está no código |
+|---|---|
+| **No mínimo 3 telas conectadas, todas em Compose, sem XML** | 7 telas em `ui/*/…Screen.kt`, conectadas em `ui/navigation/AppNavigation.kt`. Não existe a pasta `res/layout`, e o `build.gradle.kts` usa `buildFeatures.compose = true` |
+| **LazyColumn / LazyRow** | `LazyColumn` em todas as listas (`TodayTab`, `WeekTab`, `StudentsTab`, `ProfileTab`, `ExerciseDetailScreen`, `StudentDashboardScreen`, `ExerciseHistoryScreen`, `WorkoutEditorScreen`, `ExerciseCatalogScreen`). `LazyRow` nos chips de grupo muscular de `ExerciseCatalogScreen` |
+| **ViewModel gerenciando o estado da UI** | Um ViewModel por tela (`…ViewModel.kt`), cada um com `StateFlow<…UiState>` coletado por `collectAsStateWithLifecycle()`. O editor guarda o rascunho no `SavedStateHandle` e sobrevive à rotação e ao fim do processo |
+| **Operação assíncrona com coroutine** | `data/GymRepository.kt`: `load()` lê o JSON salvo e os assets em `Dispatchers.IO` (`data/local/JsonFileStore.kt` e `SeedDataSource.kt`). Cada alteração agenda uma gravação com *debounce* (`scheduleSave()`) |
+| **Feedback para cada estado (carregando, erro, sucesso, lista vazia)** | Carregando e erro: `ui/AppRoot.kt`, com `LoadingScreen` e `ErrorScreen` em `ui/components/States.kt`. Sucesso: o conteúdo de cada tela e as mensagens (*snackbar*) de `UserMessages.kt`. Lista vazia: `EmptyState` (nenhum aluno, busca sem resultado, catálogo filtrado, aluno sem treinos, sem evolução), além do cartão de dia de descanso. Item não encontrado: `NotFoundScreen` |
+| **Navigation 3 em uma única Activity** | `ui/MainActivity.kt` é a única Activity do `AndroidManifest.xml`. Usa `rememberNavBackStack` + `NavDisplay`, com rotas `@Serializable` em `ui/navigation/Routes.kt` e resultado do catálogo para o editor via `ResultEventBus` |
+| **Valores opcionais (`String?`, `Int?`)** | `Student.notes: String?`, `PrescribedExercise.coachNote: String?`, `Cardio.note: String?`, `WorkoutEditorRoute.workoutId: String?` (`null` = treino novo), `StudentInput.goal: Goal?`, mensagens de erro `Int?` nos validadores, `StudentFormUiState.bmi: Double?`. São tratados com `?.`, `?:`, `let` e `toIntOrNull()`, sem nenhum `!!` |
+| **kotlinx.serialization** | Modelos `@Serializable` em `data/model/`, serializadores próprios para `LocalDate` e `DayOfWeek` em `data/serialization/Serializers.kt`, leitura e gravação em `JsonFileStore`, rotas de navegação e rascunho do editor |
+| **Dados sensíveis fora do repositório** | O app não tem nenhuma credencial. `secrets.properties`, `local.properties`, `*.jks` e `*.keystore` estão no `.gitignore` |
+| **Dados sensíveis fora dos logs (Logcat)** | O código não tem nenhuma chamada de log: nenhum `Log.*`, `println` ou `printStackTrace` |
 
 ---
 
 ## Arquitetura
 
 ```
-data/model/   Modelos imutáveis (Student, Workout, PrescribedExercise, Cardio, CatalogExercise,
-              SetLog/ExerciseLog, UiText) e enums
-data/         GymRepository (estado único em memória, StateFlow), MockData, ExerciseCatalog, AppSettings
-domain/       Regras puras e testáveis: progresso, sequência, evolução, comparação coach × aluno, validações
-ui/main       MainActivity (Bottom Navigation) + MainViewModel compartilhado pelas abas
-ui/today|week|profile   Abas do aluno e Perfil (troca de modo)
-ui/exercise   Detalhe do exercício + registro das séries
-ui/students   Aba Alunos + cadastro
-ui/dashboard  Painel do aluno (Resumo, Treinos, Evolução) + histórico do exercício
-ui/editor     Editor de treino, catálogo e formulários (bottom sheets)
-ui/common     Formatação de textos, gráfico (Canvas), insets, miniaturas
-util/         Links e abertura de vídeos do YouTube (Intent implícita)
+AppContainer.kt      Injeção de dependências manual: cria o repositório e as preferências uma vez
+data/model/          Modelos imutáveis e @Serializable (Student, Workout, PrescribedExercise, Cardio,
+                     CatalogExercise, logs das séries) e enums
+data/local/          JsonFileStore (lê/grava JSON de forma atômica em Dispatchers.IO) e
+                     SeedDataSource (lê os assets)
+data/                GymRepository (estado único + status Loading/Ready/Failed), GymState,
+                     PreferencesRepository, DemoDataFactory
+domain/              Regras puras e testáveis: progresso, sequência, evolução, comparação
+                     coach × aluno, busca no catálogo e validações
+ui/navigation/       Rotas (@Serializable) e o NavDisplay do Navigation 3
+ui/<tela>/           Uma pasta por tela: …Screen.kt (Compose) + …ViewModel.kt (estado)
+ui/components/       Componentes reutilizáveis: cards, controles, gráfico (Canvas), estados
+ui/theme/            Cores, tipografia, dimensões e tema Material 3
+ui/format/           Formatação de números, datas e textos; filtros dos campos numéricos
 ```
 
-Os dados fluem em uma só direção: o **repositório** expõe um `StateFlow<GymState>`, cada
-**ViewModel** transforma esse estado no estado da tela, e a **tela** apenas o desenha.
+Os dados fluem em uma só direção:
+
+1. o **repositório** expõe `StateFlow<GymState>` e `StateFlow<DataStatus>`;
+2. cada **ViewModel** combina esses fluxos e gera o `UiState` da tela;
+3. a **tela** Compose apenas desenha o estado e repassa as ações do usuário ao ViewModel.
 
 As decisões técnicas estão explicadas em perguntas e respostas no arquivo
 [`DECISOES_TECNICAS.md`](DECISOES_TECNICAS.md).
 
 ---
 
+## Bibliotecas
+
+Todas vêm do Google Maven e do Maven Central e estão declaradas em `gradle/libs.versions.toml`.
+
+| Biblioteca | Versão | Para que serve |
+|---|---|---|
+| Jetpack Compose (BOM) + Material 3 | 2026.12.00 | Toda a interface |
+| Navigation 3 (`navigation3-runtime` e `navigation3-ui`) | 1.2.2 | Pilha de navegação em uma única Activity |
+| Lifecycle (`viewmodel-compose`, `runtime-compose`, `viewmodel-navigation3`) | 2.11.1 | ViewModel por tela, `collectAsStateWithLifecycle` e `SavedStateHandle` |
+| Activity Compose | 1.13.0 | `setContent`, `enableEdgeToEdge`, `BackHandler` |
+| kotlinx.serialization JSON | 1.13.0 | Arquivos de dados, rotas e rascunho do editor |
+| Core KTX / Core SplashScreen | 1.19.1 / 1.2.0 | Extensões do Android e splash screen |
+| Coil 3 (`coil-compose` + `coil-network-okhttp`) | 3.6.3 | Miniaturas dos vídeos do YouTube |
+| JUnit 4, kotlinx-coroutines-test, Robolectric, Compose UI Test | 4.13.2 / 1.11.0 / 4.18.1 / BOM | Testes (rodam no computador, sem emulador) |
+
+Plugins de build: **Android Gradle Plugin 9.4.1** e **Kotlin 2.4.20** (com os plugins Compose e
+Serialization). O gráfico de evolução é desenhado à mão com `Canvas`, sem biblioteca de gráficos.
+
+---
+
 ## Testes
 
 ```bash
-./gradlew testDebugUnitTest   # testes unitários (JVM, sem emulador)
-./gradlew lintDebug           # análise estática do Android
+./gradlew testDebugUnitTest   # 84 testes (JVM + Robolectric, sem emulador)
+./gradlew lintDebug           # análise estática: 0 problemas, com avisos tratados como erro
 ```
 
-Os testes cobrem:
-- catálogo e dados mockados;
-- repositório: registro das séries, treinos e alunos;
-- progresso e sequência de treinos;
-- evolução e comparação coach × aluno;
-- validações e estados de tela;
-- regras de DiffUtil.
+| Arquivo | O que testa |
+|---|---|
+| `domain/*Test.kt` | Progresso do dia e da semana, sequência, evolução, comparação coach × aluno, busca no catálogo, validações |
+| `data/SerializationTest.kt` | Ida e volta JSON de todos os modelos, campos opcionais e serializadores de data |
+| `data/SeedDataTest.kt` | Os arquivos reais de `assets/data` são válidos e coerentes |
+| `data/GymRepositoryTest.kt` | Carregamento assíncrono (carregando → pronto), JSON corrompido → erro, tentar novamente, alterações e gravação com *debounce* |
+| `data/LocalStorageTest.kt` | Gravação atômica dos arquivos e preferências |
+| `ui/ViewModelsTest.kt` | Estados de tela dos ViewModels (formulário, editor, registro das séries, catálogo) |
+| `ui/AppFlowTest.kt` | A interface real em Robolectric: carregamento → app, abrir o detalhe e voltar, modo coach → painel do aluno, erro simulado → tentar novamente, erros de validação do cadastro |

@@ -2,46 +2,33 @@ package com.leonardo.apptreino.domain
 
 import com.leonardo.apptreino.TestData
 import com.leonardo.apptreino.TestData.MONDAY
-import com.leonardo.apptreino.TestData.STUDENT_ID
-import com.leonardo.apptreino.data.GymRepository
+import com.leonardo.apptreino.withCardio
+import com.leonardo.apptreino.withCompletedDay
+import com.leonardo.apptreino.withExercise
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.Test
 import java.time.DayOfWeek
 
 class ProgressCalculatorTest {
 
-    private lateinit var repository: GymRepository
     private val student = TestData.student
     private val workoutA = TestData.workoutA
     private val workoutB = TestData.workoutB
-
-    @Before
-    fun setUp() {
-        repository = GymRepository(initialState = TestData::emptyState)
-    }
-
-    private val state get() = repository.state.value
-
-    /** Conclui tudo (exercícios + cardio) do treino do dia. */
-    private fun completeDay(dayOffset: Long) {
-        val date = MONDAY.plusDays(dayOffset)
-        val workout = student.workoutFor(date.dayOfWeek)!!
-        workout.exercises.forEach { exercise ->
-            repository.completeExercise(STUDENT_ID, date, workout.id, exercise) { TestData.setLog() }
-        }
-        workout.cardio.forEach { repository.toggleCardio(STUDENT_ID, date, it.id) }
-    }
+    private val empty = TestData.emptyState()
 
     @Test
     fun `progresso do dia conta exercicios e cardio`() {
-        repository.completeExercise(STUDENT_ID, MONDAY, workoutA.id, workoutA.exercises[0]) { TestData.setLog() }
-        repository.toggleCardio(STUDENT_ID, MONDAY, workoutA.cardio[0].id)
+        val state = empty
+            .withExercise(MONDAY, workoutA, workoutA.exercises[0])
+            .withCardio(MONDAY, workoutA.cardio[0])
 
-        val progress = ProgressCalculator.dayProgress(state, student, MONDAY)!!
+        val progress = ProgressCalculator.dayProgress(state, student, MONDAY)
+        assertNotNull(progress)
+        progress ?: return
         assertEquals(3, progress.totalItems)
         assertEquals(2, progress.doneItems)
         assertEquals(66, progress.percent)
@@ -50,8 +37,19 @@ class ProgressCalculatorTest {
     }
 
     @Test
+    fun `exercicio so conta como feito com todas as series`() {
+        val exercise = workoutA.exercises[0]
+        val partial = empty.withExercise(MONDAY, workoutA, exercise).let { state ->
+            val key = state.exerciseLogs.keys.first()
+            val log = state.exerciseLogs.getValue(key)
+            state.copy(exerciseLogs = mapOf(key to log.copy(sets = log.sets - 2)))
+        }
+        assertFalse(ProgressCalculator.isExerciseDone(partial, TestData.STUDENT_ID, MONDAY, exercise))
+    }
+
+    @Test
     fun `dia sem treino nao tem progresso`() {
-        assertNull(ProgressCalculator.dayProgress(state, student, MONDAY.plusDays(3))) // quinta
+        assertNull(ProgressCalculator.dayProgress(empty, student, MONDAY.plusDays(3))) // quinta
     }
 
     @Test
@@ -64,7 +62,7 @@ class ProgressCalculatorTest {
 
     @Test
     fun `resumo da semana`() {
-        completeDay(0) // segunda
+        val state = empty.withCompletedDay(MONDAY)
         val summary = ProgressCalculator.weekSummary(state, student, MONDAY)
         assertEquals(3, summary.planned) // seg, ter, qua
         assertEquals(1, summary.completed)
@@ -73,26 +71,27 @@ class ProgressCalculatorTest {
 
     @Test
     fun `sequencia conta treinos seguidos e ignora descanso e o treino de hoje em andamento`() {
-        completeDay(0) // segunda
-        completeDay(1) // terça
-        completeDay(2) // quarta
+        val state = empty
+            .withCompletedDay(MONDAY)
+            .withCompletedDay(MONDAY.plusDays(1))
+            .withCompletedDay(MONDAY.plusDays(2))
         // quinta a domingo: descanso; segunda seguinte (hoje) ainda sem nada feito
-        val nextMonday = MONDAY.plusDays(7)
-        assertEquals(3, ProgressCalculator.streak(state, student, nextMonday))
+        assertEquals(3, ProgressCalculator.streak(state, student, MONDAY.plusDays(7)))
     }
 
     @Test
     fun `treino perdido quebra a sequencia`() {
-        completeDay(0) // segunda
-        // terça sem treino feito
-        completeDay(2) // quarta
+        val state = empty
+            .withCompletedDay(MONDAY)
+            .withCompletedDay(MONDAY.plusDays(2)) // terça ficou sem treino
         assertEquals(1, ProgressCalculator.streak(state, student, MONDAY.plusDays(3)))
     }
 
     @Test
     fun `totais do historico`() {
-        completeDay(0)
-        repository.completeExercise(STUDENT_ID, MONDAY.plusDays(1), workoutB.id, workoutB.exercises[0]) { TestData.setLog() }
+        val state = empty
+            .withCompletedDay(MONDAY)
+            .withExercise(MONDAY.plusDays(1), workoutB, workoutB.exercises[0])
 
         assertEquals(2, ProgressCalculator.completedWorkouts(state, student)) // terça tem 1 item só
         assertEquals(3, ProgressCalculator.completedExercises(state, student))

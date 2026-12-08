@@ -1,0 +1,1180 @@
+{
+  "schemaVersion": 1,
+  "students": [
+    {
+      "id": "leonardo",
+      "name": "Leonardo",
+      "goal": "HYPERTROPHY",
+      "age": 22,
+      "weightKg": 76.0,
+      "heightCm": 178,
+      "notes": "Foco em ganhar massa magra. Treina à noite, depois da faculdade.",
+      "workouts": [
+        {
+          "id": "leo_a",
+          "name": "Peito, ombros e tríceps",
+          "days": [
+            "MONDAY",
+            "THURSDAY"
+          ],
+          "exercises": [
+            {
+              "id": "leo_a_bench_press",
+              "catalogId": "bench_press",
+              "sets": 4,
+              "reps": {
+                "type": "range",
+                "min": 8,
+                "max": 10
+              },
+              "load": {
+                "type": "kg",
+                "value": 40.0
+              },
+              "restSeconds": 90,
+              "coachNote": "Controle a descida em 2 segundos. Nas duas últimas séries, peça para alguém ficar de apoio."
+            },
+            {
+              "id": "leo_a_incline_db_press",
+              "catalogId": "incline_db_press",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 10,
+                "max": 12
+              },
+              "load": {
+                "type": "kg",
+                "value": 18.0,
+                "perSide": true
+              },
+              "restSeconds": 75
+            },
+            {
+              "id": "leo_a_pec_deck",
+              "catalogId": "pec_deck",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "kg",
+                "value": 35.0
+              },
+              "restSeconds": 60,
+              "coachNote": "Segure 1 segundo com os braços fechados para sentir bem o peitoral."
+            },
+            {
+              "id": "leo_a_db_shoulder_press",
+              "catalogId": "db_shoulder_press",
+              "sets": 4,
+              "reps": {
+                "type": "range",
+                "min": 8,
+                "max": 10
+              },
+              "load": {
+                "type": "kg",
+                "value": 14.0,
+                "perSide": true
+              },
+              "restSeconds": 90
+            },
+            {
+              "id": "leo_a_lateral_raise",
+              "catalogId": "lateral_raise",
+              "sets": 4,
+              "reps": {
+                "type": "range",
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "kg",
+                "value": 8.0,
+                "perSide": true
+              },
+              "restSeconds": 60,
+              "coachNote": "Carga leve e técnica limpa. Se precisar balançar o corpo, reduza o peso."
+            },
+            {
+              "id": "leo_a_rope_pushdown",
+              "catalogId": "rope_pushdown",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "kg",
+                "value": 25.0
+              },
+              "restSeconds": 60
+            },
+            {
+              "id": "leo_a_overhead_extension",
+              "catalogId": "overhead_extension",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 10,
+                "max": 12
+              },
+              "load": {
+                "type": "kg",
+                "value": 14.0
+              },
+              "restSeconds": 60
+            }
+          ],
+          "cardio": [
+            {
+              "id": "leo_a_c1",
+              "type": "TREADMILL",
+              "durationMinutes": 15,
+              "intensity": "MODERATE",
+              "note": "Ao final do treino, num ritmo que ainda permita conversar."
+            }
+          ]
+        },
+        {
+          "id": "leo_b",
+          "name": "Costas e bíceps",
+          "days": [
+            "TUESDAY",
+            "FRIDAY"
+          ],
+          "exercises": [
+            {
+              "id": "leo_b_lat_pulldown",
+              "catalogId": "lat_pulldown",
+              "sets": 4,
+              "reps": {
+                "type": "range",
+                "min": 8,
+                "max": 10
+              },
+              "load": {
+                "type": "kg",
+                "value": 50.0
+              },
+              "restSeconds": 90,
+              "coachNote": "Pense em levar os cotovelos até o bolso da calça, e não em puxar com as mãos."
+            },
+            {
+              "id": "leo_b_barbell_row",
+              "catalogId": "barbell_row",
+              "sets": 4,
+              "reps": {
+                "type": "range",
+                "min": 8,
+                "max": 10
+              },
+              "load": {
+                "type": "kg",
+                "value": 40.0
+              },
+              "restSeconds": 90
+            },
+            {
+              "id": "leo_b_seated_row",
+              "catalogId": "seated_row",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 10,
+                "max": 12
+              },
+              "load": {
+                "type": "kg",
+                "value": 45.0
+              },
+              "restSeconds": 75
+            },
+            {
+              "id": "leo_b_one_arm_row",
+              "catalogId": "one_arm_row",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 10,
+                "max": 12
+              },
+              "load": {
+                "type": "kg",
+                "value": 22.0
+              },
+              "restSeconds": 60
+            },
+            {
+              "id": "leo_b_face_pull",
+              "catalogId": "face_pull",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 15,
+                "max": 15
+              },
+              "load": {
+                "type": "kg",
+                "value": 20.0
+              },
+              "restSeconds": 60,
+              "coachNote": "É um exercício para a saúde do ombro: priorize a contração, não a carga."
+            },
+            {
+              "id": "leo_b_barbell_curl",
+              "catalogId": "barbell_curl",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 10,
+                "max": 12
+              },
+              "load": {
+                "type": "kg",
+                "value": 25.0
+              },
+              "restSeconds": 60
+            },
+            {
+              "id": "leo_b_hammer_curl",
+              "catalogId": "hammer_curl",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 10,
+                "max": 12
+              },
+              "load": {
+                "type": "kg",
+                "value": 12.0,
+                "perSide": true
+              },
+              "restSeconds": 60
+            }
+          ],
+          "cardio": [
+            {
+              "id": "leo_b_c1",
+              "type": "BIKE",
+              "durationMinutes": 15,
+              "intensity": "LIGHT"
+            }
+          ]
+        },
+        {
+          "id": "leo_c",
+          "name": "Pernas e core",
+          "days": [
+            "WEDNESDAY",
+            "SATURDAY"
+          ],
+          "exercises": [
+            {
+              "id": "leo_c_back_squat",
+              "catalogId": "back_squat",
+              "sets": 4,
+              "reps": {
+                "type": "range",
+                "min": 6,
+                "max": 8
+              },
+              "load": {
+                "type": "kg",
+                "value": 60.0
+              },
+              "restSeconds": 120,
+              "coachNote": "Faça 2 séries leves de aquecimento. Desça só até onde a coluna se mantiver neutra."
+            },
+            {
+              "id": "leo_c_leg_press",
+              "catalogId": "leg_press",
+              "sets": 4,
+              "reps": {
+                "type": "range",
+                "min": 10,
+                "max": 12
+              },
+              "load": {
+                "type": "kg",
+                "value": 180.0
+              },
+              "restSeconds": 90
+            },
+            {
+              "id": "leo_c_stiff",
+              "catalogId": "stiff",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 10,
+                "max": 12
+              },
+              "load": {
+                "type": "kg",
+                "value": 40.0
+              },
+              "restSeconds": 90,
+              "coachNote": "Joelhos levemente flexionados o tempo todo; a barra desliza rente às pernas."
+            },
+            {
+              "id": "leo_c_leg_extension",
+              "catalogId": "leg_extension",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "kg",
+                "value": 45.0
+              },
+              "restSeconds": 60
+            },
+            {
+              "id": "leo_c_leg_curl",
+              "catalogId": "leg_curl",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 10,
+                "max": 12
+              },
+              "load": {
+                "type": "kg",
+                "value": 35.0
+              },
+              "restSeconds": 60
+            },
+            {
+              "id": "leo_c_standing_calf_raise",
+              "catalogId": "standing_calf_raise",
+              "sets": 4,
+              "reps": {
+                "type": "range",
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "kg",
+                "value": 60.0
+              },
+              "restSeconds": 45,
+              "coachNote": "Faça uma pausa de 1 segundo embaixo para eliminar o efeito elástico."
+            },
+            {
+              "id": "leo_c_plank",
+              "catalogId": "plank",
+              "sets": 3,
+              "reps": {
+                "type": "duration",
+                "seconds": 45
+              },
+              "load": {
+                "type": "bodyweight"
+              },
+              "restSeconds": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ana",
+      "name": "Ana Souza",
+      "goal": "WEIGHT_LOSS",
+      "age": 28,
+      "weightKg": 68.0,
+      "heightCm": 165,
+      "notes": "Dor leve no joelho direito: evitar impacto e saltos.",
+      "workouts": [
+        {
+          "id": "ana_a",
+          "name": "Corpo todo · ênfase em pernas",
+          "days": [
+            "MONDAY",
+            "WEDNESDAY",
+            "FRIDAY"
+          ],
+          "exercises": [
+            {
+              "id": "ana_a_leg_press",
+              "catalogId": "leg_press",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "kg",
+                "value": 90.0
+              },
+              "restSeconds": 60
+            },
+            {
+              "id": "ana_a_lat_pulldown",
+              "catalogId": "lat_pulldown",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "kg",
+                "value": 30.0
+              },
+              "restSeconds": 60
+            },
+            {
+              "id": "ana_a_incline_db_press",
+              "catalogId": "incline_db_press",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "kg",
+                "value": 8.0,
+                "perSide": true
+              },
+              "restSeconds": 60
+            },
+            {
+              "id": "ana_a_lunge",
+              "catalogId": "lunge",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 10,
+                "max": 12
+              },
+              "load": {
+                "type": "kg",
+                "value": 6.0,
+                "perSide": true
+              },
+              "restSeconds": 60
+            },
+            {
+              "id": "ana_a_seated_row",
+              "catalogId": "seated_row",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "kg",
+                "value": 30.0
+              },
+              "restSeconds": 60
+            },
+            {
+              "id": "ana_a_plank",
+              "catalogId": "plank",
+              "sets": 3,
+              "reps": {
+                "type": "duration",
+                "seconds": 30
+              },
+              "load": {
+                "type": "bodyweight"
+              },
+              "restSeconds": 30
+            }
+          ],
+          "cardio": [
+            {
+              "id": "ana_a_c1",
+              "type": "ELLIPTICAL",
+              "durationMinutes": 25,
+              "intensity": "MODERATE",
+              "note": "Elíptico no lugar da esteira para poupar o joelho."
+            }
+          ]
+        },
+        {
+          "id": "ana_b",
+          "name": "Corpo todo · ênfase em costas",
+          "days": [
+            "TUESDAY",
+            "THURSDAY"
+          ],
+          "exercises": [
+            {
+              "id": "ana_b_hip_thrust",
+              "catalogId": "hip_thrust",
+              "sets": 4,
+              "reps": {
+                "type": "range",
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "kg",
+                "value": 40.0
+              },
+              "restSeconds": 60
+            },
+            {
+              "id": "ana_b_one_arm_row",
+              "catalogId": "one_arm_row",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "kg",
+                "value": 12.0
+              },
+              "restSeconds": 60
+            },
+            {
+              "id": "ana_b_db_shoulder_press",
+              "catalogId": "db_shoulder_press",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "kg",
+                "value": 6.0,
+                "perSide": true
+              },
+              "restSeconds": 60
+            },
+            {
+              "id": "ana_b_leg_curl",
+              "catalogId": "leg_curl",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "kg",
+                "value": 25.0
+              },
+              "restSeconds": 60
+            },
+            {
+              "id": "ana_b_hip_abduction",
+              "catalogId": "hip_abduction",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 15,
+                "max": 20
+              },
+              "load": {
+                "type": "kg",
+                "value": 35.0
+              },
+              "restSeconds": 45
+            },
+            {
+              "id": "ana_b_crunch",
+              "catalogId": "crunch",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 15,
+                "max": 20
+              },
+              "load": {
+                "type": "bodyweight"
+              },
+              "restSeconds": 45
+            }
+          ],
+          "cardio": [
+            {
+              "id": "ana_b_c1",
+              "type": "JUMP_ROPE",
+              "durationMinutes": 10,
+              "intensity": "HIGH"
+            },
+            {
+              "id": "ana_b_c2",
+              "type": "TREADMILL",
+              "durationMinutes": 20,
+              "intensity": "LIGHT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bruno",
+      "name": "Bruno Lima",
+      "goal": "CONDITIONING",
+      "age": 34,
+      "weightKg": 82.0,
+      "heightCm": 180,
+      "workouts": [
+        {
+          "id": "bruno_a",
+          "name": "Força e condicionamento",
+          "days": [
+            "MONDAY",
+            "WEDNESDAY",
+            "FRIDAY"
+          ],
+          "exercises": [
+            {
+              "id": "bruno_a_pull_up",
+              "catalogId": "pull_up",
+              "sets": 4,
+              "reps": {
+                "type": "range",
+                "min": 6,
+                "max": 8
+              },
+              "load": {
+                "type": "bodyweight"
+              },
+              "restSeconds": 90
+            },
+            {
+              "id": "bruno_a_dips",
+              "catalogId": "dips",
+              "sets": 4,
+              "reps": {
+                "type": "range",
+                "min": 8,
+                "max": 10
+              },
+              "load": {
+                "type": "bodyweight"
+              },
+              "restSeconds": 90
+            },
+            {
+              "id": "bruno_a_bulgarian_squat",
+              "catalogId": "bulgarian_squat",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 8,
+                "max": 10
+              },
+              "load": {
+                "type": "kg",
+                "value": 14.0,
+                "perSide": true
+              },
+              "restSeconds": 75
+            },
+            {
+              "id": "bruno_a_barbell_row",
+              "catalogId": "barbell_row",
+              "sets": 4,
+              "reps": {
+                "type": "range",
+                "min": 8,
+                "max": 10
+              },
+              "load": {
+                "type": "kg",
+                "value": 50.0
+              },
+              "restSeconds": 90
+            },
+            {
+              "id": "bruno_a_face_pull",
+              "catalogId": "face_pull",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 15,
+                "max": 15
+              },
+              "load": {
+                "type": "kg",
+                "value": 20.0
+              },
+              "restSeconds": 60
+            },
+            {
+              "id": "bruno_a_plank",
+              "catalogId": "plank",
+              "sets": 3,
+              "reps": {
+                "type": "duration",
+                "seconds": 60
+              },
+              "load": {
+                "type": "bodyweight"
+              },
+              "restSeconds": 45
+            }
+          ],
+          "cardio": [
+            {
+              "id": "bruno_a_c1",
+              "type": "ROWING",
+              "durationMinutes": 15,
+              "intensity": "HIGH"
+            }
+          ]
+        },
+        {
+          "id": "bruno_b",
+          "name": "Core e cardio",
+          "days": [
+            "SATURDAY"
+          ],
+          "exercises": [
+            {
+              "id": "bruno_b_crunch",
+              "catalogId": "crunch",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 20,
+                "max": 25
+              },
+              "load": {
+                "type": "bodyweight"
+              },
+              "restSeconds": 45
+            },
+            {
+              "id": "bruno_b_plank",
+              "catalogId": "plank",
+              "sets": 3,
+              "reps": {
+                "type": "duration",
+                "seconds": 60
+              },
+              "load": {
+                "type": "bodyweight"
+              },
+              "restSeconds": 45
+            },
+            {
+              "id": "bruno_b_lunge",
+              "catalogId": "lunge",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 12,
+                "max": 12
+              },
+              "load": {
+                "type": "kg",
+                "value": 10.0,
+                "perSide": true
+              },
+              "restSeconds": 60
+            },
+            {
+              "id": "bruno_b_hip_abduction",
+              "catalogId": "hip_abduction",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 15,
+                "max": 20
+              },
+              "load": {
+                "type": "kg",
+                "value": 45.0
+              },
+              "restSeconds": 45
+            },
+            {
+              "id": "bruno_b_face_pull",
+              "catalogId": "face_pull",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 15,
+                "max": 15
+              },
+              "load": {
+                "type": "kg",
+                "value": 20.0
+              },
+              "restSeconds": 45
+            },
+            {
+              "id": "bruno_b_hammer_curl",
+              "catalogId": "hammer_curl",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "kg",
+                "value": 12.0,
+                "perSide": true
+              },
+              "restSeconds": 45
+            }
+          ],
+          "cardio": [
+            {
+              "id": "bruno_b_c1",
+              "type": "STAIRS",
+              "durationMinutes": 20,
+              "intensity": "MODERATE"
+            },
+            {
+              "id": "bruno_b_c2",
+              "type": "BIKE",
+              "durationMinutes": 20,
+              "intensity": "LIGHT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "carla",
+      "name": "Carla Mendes",
+      "goal": "STRENGTH",
+      "age": 41,
+      "weightKg": 61.0,
+      "heightCm": 162,
+      "workouts": [
+        {
+          "id": "carla_a",
+          "name": "Inferiores e empurrar",
+          "days": [
+            "MONDAY",
+            "THURSDAY"
+          ],
+          "exercises": [
+            {
+              "id": "carla_a_back_squat",
+              "catalogId": "back_squat",
+              "sets": 5,
+              "reps": {
+                "type": "range",
+                "min": 4,
+                "max": 6
+              },
+              "load": {
+                "type": "kg",
+                "value": 55.0
+              },
+              "restSeconds": 150,
+              "coachNote": "Use o cinto nas duas últimas séries e peça ajuda de um parceiro."
+            },
+            {
+              "id": "carla_a_bench_press",
+              "catalogId": "bench_press",
+              "sets": 5,
+              "reps": {
+                "type": "range",
+                "min": 4,
+                "max": 6
+              },
+              "load": {
+                "type": "kg",
+                "value": 35.0
+              },
+              "restSeconds": 150
+            },
+            {
+              "id": "carla_a_barbell_row",
+              "catalogId": "barbell_row",
+              "sets": 4,
+              "reps": {
+                "type": "range",
+                "min": 6,
+                "max": 8
+              },
+              "load": {
+                "type": "kg",
+                "value": 35.0
+              },
+              "restSeconds": 120
+            },
+            {
+              "id": "carla_a_leg_curl",
+              "catalogId": "leg_curl",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 8,
+                "max": 10
+              },
+              "load": {
+                "type": "kg",
+                "value": 30.0
+              },
+              "restSeconds": 90
+            },
+            {
+              "id": "carla_a_standing_calf_raise",
+              "catalogId": "standing_calf_raise",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 10,
+                "max": 12
+              },
+              "load": {
+                "type": "kg",
+                "value": 50.0
+              },
+              "restSeconds": 60
+            },
+            {
+              "id": "carla_a_plank",
+              "catalogId": "plank",
+              "sets": 3,
+              "reps": {
+                "type": "duration",
+                "seconds": 45
+              },
+              "load": {
+                "type": "bodyweight"
+              },
+              "restSeconds": 45
+            }
+          ]
+        },
+        {
+          "id": "carla_b",
+          "name": "Posterior e puxar",
+          "days": [
+            "TUESDAY",
+            "FRIDAY"
+          ],
+          "exercises": [
+            {
+              "id": "carla_b_stiff",
+              "catalogId": "stiff",
+              "sets": 4,
+              "reps": {
+                "type": "range",
+                "min": 6,
+                "max": 8
+              },
+              "load": {
+                "type": "kg",
+                "value": 50.0
+              },
+              "restSeconds": 120
+            },
+            {
+              "id": "carla_b_db_shoulder_press",
+              "catalogId": "db_shoulder_press",
+              "sets": 4,
+              "reps": {
+                "type": "range",
+                "min": 6,
+                "max": 8
+              },
+              "load": {
+                "type": "kg",
+                "value": 12.0,
+                "perSide": true
+              },
+              "restSeconds": 120
+            },
+            {
+              "id": "carla_b_lat_pulldown",
+              "catalogId": "lat_pulldown",
+              "sets": 4,
+              "reps": {
+                "type": "range",
+                "min": 6,
+                "max": 8
+              },
+              "load": {
+                "type": "kg",
+                "value": 45.0
+              },
+              "restSeconds": 120
+            },
+            {
+              "id": "carla_b_hip_thrust",
+              "catalogId": "hip_thrust",
+              "sets": 4,
+              "reps": {
+                "type": "range",
+                "min": 8,
+                "max": 10
+              },
+              "load": {
+                "type": "kg",
+                "value": 70.0
+              },
+              "restSeconds": 90
+            },
+            {
+              "id": "carla_b_preacher_curl",
+              "catalogId": "preacher_curl",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 8,
+                "max": 10
+              },
+              "load": {
+                "type": "kg",
+                "value": 20.0
+              },
+              "restSeconds": 60
+            },
+            {
+              "id": "carla_b_crunch",
+              "catalogId": "crunch",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 15,
+                "max": 15
+              },
+              "load": {
+                "type": "bodyweight"
+              },
+              "restSeconds": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diego",
+      "name": "Diego Santos",
+      "goal": "HEALTH",
+      "age": 55,
+      "weightKg": 90.0,
+      "heightCm": 175,
+      "notes": "Hipertensão controlada: priorizar cargas moderadas e respiração contínua.",
+      "workouts": [
+        {
+          "id": "diego_a",
+          "name": "Saúde e mobilidade",
+          "days": [
+            "TUESDAY",
+            "THURSDAY",
+            "SATURDAY"
+          ],
+          "exercises": [
+            {
+              "id": "diego_a_leg_press",
+              "catalogId": "leg_press",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "kg",
+                "value": 80.0
+              },
+              "restSeconds": 75
+            },
+            {
+              "id": "diego_a_seated_row",
+              "catalogId": "seated_row",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "kg",
+                "value": 35.0
+              },
+              "restSeconds": 75
+            },
+            {
+              "id": "diego_a_pec_deck",
+              "catalogId": "pec_deck",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "kg",
+                "value": 25.0
+              },
+              "restSeconds": 75
+            },
+            {
+              "id": "diego_a_leg_extension",
+              "catalogId": "leg_extension",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "kg",
+                "value": 30.0
+              },
+              "restSeconds": 60
+            },
+            {
+              "id": "diego_a_hammer_curl",
+              "catalogId": "hammer_curl",
+              "sets": 3,
+              "reps": {
+                "type": "range",
+                "min": 12,
+                "max": 15
+              },
+              "load": {
+                "type": "kg",
+                "value": 8.0,
+                "perSide": true
+              },
+              "restSeconds": 60
+            },
+            {
+              "id": "diego_a_plank",
+              "catalogId": "plank",
+              "sets": 3,
+              "reps": {
+                "type": "duration",
+                "seconds": 20
+              },
+              "load": {
+                "type": "bodyweight"
+              },
+              "restSeconds": 45
+            }
+          ],
+          "cardio": [
+            {
+              "id": "diego_a_c1",
+              "type": "TREADMILL",
+              "durationMinutes": 20,
+              "intensity": "LIGHT",
+              "note": "Caminhada em ritmo confortável, com leve inclinação."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

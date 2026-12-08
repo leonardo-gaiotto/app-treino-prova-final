@@ -4,16 +4,16 @@ import androidx.annotation.StringRes
 import com.leonardo.apptreino.R
 import com.leonardo.apptreino.data.model.Goal
 import com.leonardo.apptreino.data.model.Student
-import com.leonardo.apptreino.data.model.UiText
 
 /** O que o coach digitou no cadastro de aluno (ainda como texto). */
 data class StudentInput(
-    val name: String,
-    val goal: Goal?,
-    val age: String,
-    val weight: String,
-    val height: String,
-    val notes: String,
+    val name: String = "",
+    /** `null` enquanto nenhum objetivo foi escolhido. */
+    val goal: Goal? = null,
+    val age: String = "",
+    val weight: String = "",
+    val height: String = "",
+    val notes: String = "",
 )
 
 enum class StudentField { NAME, GOAL, AGE, WEIGHT, HEIGHT }
@@ -39,24 +39,32 @@ object StudentValidator {
         rangeError(input.height, HEIGHT_RANGE, R.string.error_height_range)?.let { put(StudentField.HEIGHT, it) }
     }
 
-    /** Converte a entrada já validada em um [Student] novo, sem treinos. */
-    fun toStudent(input: StudentInput, id: String): Student {
-        require(validate(input).isEmpty()) { "Entrada inválida" }
+    /**
+     * Converte a entrada em um [Student] novo, sem treinos.
+     * @return `null` se algum campo for inválido (os valores opcionais são checados um a um).
+     */
+    fun toStudent(input: StudentInput, id: String): Student? {
+        if (validate(input).isNotEmpty()) return null
+        val goal = input.goal ?: return null
+        val age = input.age.trim().toIntOrNull() ?: return null
+        val weight = parseDecimal(input.weight) ?: return null
+        val height = input.height.trim().toIntOrNull() ?: return null
         return Student(
             id = id,
-            name = UiText.Dynamic(input.name.trim()),
-            goal = requireNotNull(input.goal),
-            age = input.age.trim().toInt(),
-            weightKg = parseDecimal(input.weight)!!,
-            heightCm = input.height.trim().toInt(),
-            notes = input.notes.trim().takeIf { it.isNotEmpty() }?.let { UiText.Dynamic(it) },
+            name = input.name.trim(),
+            goal = goal,
+            age = age,
+            weightKg = weight,
+            heightCm = height,
+            // Observação é opcional: texto vazio vira null.
+            notes = input.notes.trim().ifEmpty { null },
         )
     }
 }
 
 // ---------------------------------------------------------------------- Auxiliares de validação
 
-/** Aceita "72,5" e "72.5". */
+/** Aceita "72,5" e "72.5". @return `null` se o texto não for um número. */
 internal fun parseDecimal(text: String): Double? = text.trim().replace(',', '.').toDoubleOrNull()
 
 /** Erro de um campo inteiro obrigatório dentro de [range] (negativos também caem aqui). */

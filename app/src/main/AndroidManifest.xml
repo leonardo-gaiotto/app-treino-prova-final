@@ -15,43 +15,21 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AppTreino">
 
-        <!-- Tela principal: usa o tema da splash screen, trocado pelo tema do app no onCreate. -->
+        <!--
+            A ÚNICA Activity do app: toda a interface é Jetpack Compose e a troca de telas
+            é feita pelo Navigation 3. Começa com o tema da splash screen.
+        -->
         <activity
-            android:name=".ui.main.MainActivity"
+            android:name=".ui.MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.AppTreino.Starting">
+            android:theme="@style/Theme.AppTreino.Starting"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <!-- Detalhe do exercício: aberta somente por Intent explícita de dentro do app. -->
-        <activity
-            android:name=".ui.exercise.ExerciseDetailActivity"
-            android:exported="false"
-            android:parentActivityName=".ui.main.MainActivity" />
-
-        <!-- ===== Modo Coach: todas abertas por Intent explícita (não exportadas) ===== -->
-        <activity
-            android:name=".ui.students.StudentFormActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".ui.dashboard.StudentDashboardActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.dashboard.ExerciseHistoryActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.editor.WorkoutEditorActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".ui.editor.ExerciseCatalogActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

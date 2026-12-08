@@ -13,3 +13,8 @@
 
 # Caminho do Android SDK desta máquina (o Android Studio recria automaticamente)
 local.properties
+
+# Credenciais e chaves (o app não usa nenhuma; mantidas fora do Git por segurança)
+secrets.properties
+*.jks
+*.keystore

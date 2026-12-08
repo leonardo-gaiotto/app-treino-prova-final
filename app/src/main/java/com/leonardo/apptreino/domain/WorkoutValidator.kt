@@ -8,7 +8,6 @@ import com.leonardo.apptreino.data.model.Intensity
 import com.leonardo.apptreino.data.model.Load
 import com.leonardo.apptreino.data.model.PrescribedExercise
 import com.leonardo.apptreino.data.model.Reps
-import com.leonardo.apptreino.data.model.UiText
 import com.leonardo.apptreino.data.model.Workout
 import java.time.DayOfWeek
 
@@ -77,7 +76,9 @@ object PrescriptionValidator {
             val maxError = rangeError(input.repsMax, REPS_RANGE, R.string.error_reps_range)
             minError?.let { put(PrescriptionField.REPS_MIN, it) }
             maxError?.let { put(PrescriptionField.REPS_MAX, it) }
-            if (minError == null && maxError == null && input.repsMax.trim().toInt() < input.repsMin.trim().toInt()) {
+            val min = input.repsMin.trim().toIntOrNull()
+            val max = input.repsMax.trim().toIntOrNull()
+            if (minError == null && maxError == null && min != null && max != null && max < min) {
                 put(PrescriptionField.REPS_MAX, R.string.error_reps_max_lower)
             }
         }
@@ -87,21 +88,31 @@ object PrescriptionValidator {
         rangeError(input.rest, REST_RANGE, R.string.error_rest_range)?.let { put(PrescriptionField.REST, it) }
     }
 
-    /** Converte a entrada validada em um [PrescribedExercise]. */
-    fun toPrescription(input: PrescriptionInput, id: String, catalogId: String): PrescribedExercise {
-        require(validate(input).isEmpty()) { "Entrada inválida" }
+    /** Converte a entrada em um [PrescribedExercise]. @return `null` se a entrada for inválida. */
+    fun toPrescription(input: PrescriptionInput, id: String, catalogId: String): PrescribedExercise? {
+        if (validate(input).isNotEmpty()) return null
+        val sets = input.sets.trim().toIntOrNull() ?: return null
+        val rest = input.rest.trim().toIntOrNull() ?: return null
+        val reps = if (input.isIsometric) {
+            Reps.Duration(input.seconds.trim().toIntOrNull() ?: return null)
+        } else {
+            val min = input.repsMin.trim().toIntOrNull() ?: return null
+            val max = input.repsMax.trim().toIntOrNull() ?: return null
+            Reps.Range(min, max)
+        }
+        val load = if (input.isBodyWeight) {
+            Load.BodyWeight
+        } else {
+            Load.Kilograms(parseDecimal(input.load) ?: return null, input.isPerSide)
+        }
         return PrescribedExercise(
             id = id,
             catalogId = catalogId,
-            sets = input.sets.trim().toInt(),
-            reps = if (input.isIsometric) {
-                Reps.Duration(input.seconds.trim().toInt())
-            } else {
-                Reps.Range(input.repsMin.trim().toInt(), input.repsMax.trim().toInt())
-            },
-            load = if (input.isBodyWeight) Load.BodyWeight else Load.Kilograms(parseDecimal(input.load)!!, input.isPerSide),
-            restSeconds = input.rest.trim().toInt(),
-            coachNote = input.note.trim().takeIf { it.isNotEmpty() }?.let { UiText.Dynamic(it) },
+            sets = sets,
+            reps = reps,
+            load = load,
+            restSeconds = rest,
+            coachNote = input.note.trim().ifEmpty { null },
         )
     }
 }
@@ -109,8 +120,10 @@ object PrescriptionValidator {
 // ---------------------------------------------------------------------- Cardio
 
 data class CardioInput(
+    /** `null` enquanto nenhum tipo foi escolhido. */
     val type: CardioType?,
     val duration: String,
+    /** `null` enquanto nenhuma intensidade foi escolhida. */
     val intensity: Intensity?,
     val note: String,
 )
@@ -127,14 +140,15 @@ object CardioValidator {
         if (input.intensity == null) put(CardioField.INTENSITY, R.string.error_intensity)
     }
 
-    fun toCardio(input: CardioInput, id: String): Cardio {
-        require(validate(input).isEmpty()) { "Entrada inválida" }
+    /** @return o cardio, ou `null` se a entrada for inválida. */
+    fun toCardio(input: CardioInput, id: String): Cardio? {
+        if (validate(input).isNotEmpty()) return null
         return Cardio(
             id = id,
-            type = requireNotNull(input.type),
-            durationMinutes = input.duration.trim().toInt(),
-            intensity = requireNotNull(input.intensity),
-            note = input.note.trim().takeIf { it.isNotEmpty() }?.let { UiText.Dynamic(it) },
+            type = input.type ?: return null,
+            durationMinutes = input.duration.trim().toIntOrNull() ?: return null,
+            intensity = input.intensity ?: return null,
+            note = input.note.trim().ifEmpty { null },
         )
     }
 }

@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 1,
+  "exercises": [
+    {
+      "id": "bench_press",
+      "name": "Supino reto com barra",
+      "group": "CHEST",
+      "target": "Peitoral",
+      "steps": [
+        "Deite no banco com os olhos alinhados à barra e os pés firmes no chão.",
+        "Segure a barra com as mãos um pouco além da largura dos ombros e junte as escápulas.",
+        "Desça a barra com controle até a linha do peito, com os cotovelos a cerca de 45° do tronco.",
+        "Empurre a barra de volta até estender os braços, sem travar os cotovelos."
+      ],
+      "commonMistakes": [
+        "Tirar o quadril do banco para conseguir subir a carga.",
+        "Quicar a barra no peito em vez de controlar a descida.",
+        "Abrir demais os cotovelos (90°), sobrecarregando os ombros."
+      ],
+      "youtubeVideoId": "pCPyqW60Wuk"
+    },
+    {
+      "id": "incline_db_press",
+      "name": "Supino inclinado com halteres",
+      "group": "CHEST",
+      "target": "Peitoral superior",
+      "steps": [
+        "Ajuste o banco entre 30° e 45° e sente-se com os halteres apoiados nas coxas.",
+        "Deite levando os halteres à altura do peito, com as palmas voltadas para a frente.",
+        "Empurre os halteres para cima e levemente para dentro, até quase se tocarem.",
+        "Desça devagar até sentir um bom alongamento do peitoral."
+      ],
+      "commonMistakes": [
+        "Usar inclinação alta demais, transferindo o trabalho para os ombros.",
+        "Bater os halteres no topo do movimento.",
+        "Descer rápido e sem controle, perdendo a tensão no peito."
+      ],
+      "youtubeVideoId": "rCPwrZkrVVQ"
+    },
+    {
+      "id": "pec_deck",
+      "name": "Crucifixo na máquina",
+      "group": "CHEST",
+      "target": "Peitoral",
+      "steps": [
+        "Regule o banco para que as pegadas fiquem na altura do meio do peito.",
+        "Sente-se com as costas totalmente apoiadas e os cotovelos levemente flexionados.",
+        "Feche os braços à frente do corpo, contraindo o peitoral.",
+        "Volte devagar até sentir o alongamento, sem deixar as placas baterem."
+      ],
+      "commonMistakes": [
+        "Afastar as costas do encosto durante o movimento.",
+        "Voltar rápido demais, deixando o peso “cair”.",
+        "Usar carga excessiva e encurtar a amplitude."
+      ],
+      "youtubeVideoId": "FzCnfD0gOXo"
+    },
+    {
+      "id": "db_shoulder_press",
+      "name": "Desenvolvimento com halteres",
+      "group": "SHOULDERS",
+      "target": "Ombros",
+      "steps": [
+        "Sente-se no banco com encosto a 90° e mantenha a lombar bem apoiada.",
+        "Posicione os halteres na altura das orelhas, com os cotovelos levemente à frente do corpo.",
+        "Empurre os halteres para cima até quase estender os braços.",
+        "Desça de forma controlada até a posição inicial."
+      ],
+      "commonMistakes": [
+        "Arquear demais a lombar para empurrar o peso.",
+        "Descer pouco os halteres, reduzindo a amplitude.",
+        "Deixar os cotovelos muito para trás, forçando a articulação do ombro."
+      ],
+      "youtubeVideoId": "0uB7PH3oFVo"
+    },
+    {
+      "id": "lateral_raise",
+      "name": "Elevação lateral com halteres",
+      "group": "SHOULDERS",
+      "target": "Deltoide lateral",
+      "steps": [
+        "Fique em pé com os halteres ao lado do corpo e o tronco levemente inclinado à frente.",
+        "Mantenha os cotovelos levemente flexionados durante toda a série.",
+        "Eleve os braços pela lateral até a altura dos ombros, conduzindo pelos cotovelos.",
+        "Desça devagar, sem deixar os halteres encostarem no corpo."
+      ],
+      "commonMistakes": [
+        "Balançar o tronco para ganhar impulso.",
+        "Subir os halteres acima da linha dos ombros, envolvendo o trapézio.",
+        "Girar os punhos com o dedo mínimo para cima."
+      ],
+      "youtubeVideoId": "IwWvZ0rlNXs"
+    },
+    {
+      "id": "face_pull",
+      "name": "Face pull na polia",
+      "group": "SHOULDERS",
+      "target": "Deltoide posterior",
+      "steps": [
+        "Ajuste a polia na altura do rosto e segure a corda com as palmas para baixo.",
+        "Dê um passo para trás, com os braços estendidos e o corpo firme.",
+        "Puxe a corda em direção ao rosto, abrindo as mãos e levando os cotovelos para trás e para cima.",
+        "Segure um instante e retorne de forma controlada."
+      ],
+      "commonMistakes": [
+        "Usar carga alta e compensar com o tronco.",
+        "Deixar os cotovelos abaixo da linha das mãos.",
+        "Fazer o movimento rápido, sem pausa na contração."
+      ],
+      "youtubeVideoId": "jvwPfCguVQM"
+    },
+    {
+      "id": "rope_pushdown",
+      "name": "Tríceps na polia com corda",
+      "group": "TRICEPS",
+      "target": "Tríceps",
+      "steps": [
+        "De frente para a polia, segure a corda com as palmas voltadas uma para a outra.",
+        "Mantenha os cotovelos colados ao tronco e incline levemente o corpo à frente.",
+        "Estenda os cotovelos, abrindo a corda para os lados no final do movimento.",
+        "Retorne devagar até os antebraços passarem um pouco da linha paralela ao chão."
+      ],
+      "commonMistakes": [
+        "Afastar os cotovelos do corpo durante a execução.",
+        "Usar o peso do corpo para empurrar a carga.",
+        "Encurtar a volta, perdendo amplitude."
+      ],
+      "youtubeVideoId": "KhK5HWJfsrQ"
+    },
+    {
+      "id": "overhead_extension",
+      "name": "Tríceps francês com halter",
+      "group": "TRICEPS",
+      "target": "Tríceps",
+      "steps": [
+        "Sentado com a coluna apoiada, segure um halter com as duas mãos acima da cabeça.",
+        "Mantenha os cotovelos apontados para a frente e próximos à cabeça.",
+        "Flexione os cotovelos descendo o halter atrás da cabeça, com controle.",
+        "Estenda os braços de volta à posição inicial, contraindo o tríceps."
+      ],
+      "commonMistakes": [
+        "Abrir os cotovelos para os lados.",
+        "Arquear a lombar ao estender os braços.",
+        "Descer rápido demais, estressando os cotovelos."
+      ],
+      "youtubeVideoId": "rLxPTB2J7vo"
+    },
+    {
+      "id": "dips",
+      "name": "Mergulho nas paralelas",
+      "group": "TRICEPS",
+      "target": "Tríceps e peitoral",
+      "steps": [
+        "Apoie as mãos nas barras paralelas e sustente o corpo com os braços estendidos.",
+        "Mantenha o tronco levemente inclinado à frente e os ombros longe das orelhas.",
+        "Desça flexionando os cotovelos até cerca de 90°.",
+        "Empurre as barras para voltar à posição inicial."
+      ],
+      "commonMistakes": [
+        "Descer demais, forçando a frente dos ombros.",
+        "Abrir muito os cotovelos para os lados.",
+        "Encolher os ombros durante a descida."
+      ],
+      "youtubeVideoId": "pV-RLZcNCGs",
+      "isBodyWeight": true
+    },
+    {
+      "id": "lat_pulldown",
+      "name": "Puxada frontal",
+      "group": "BACK",
+      "target": "Dorsais",
+      "steps": [
+        "Ajuste o apoio das coxas e segure a barra com pegada aberta, um pouco além dos ombros.",
+        "Incline levemente o tronco para trás e mantenha o peito aberto.",
+        "Puxe a barra até a parte alta do peito, levando os cotovelos para baixo e para trás.",
+        "Volte devagar até estender os braços, sentindo as costas alongarem."
+      ],
+      "commonMistakes": [
+        "Puxar a barra atrás da nuca.",
+        "Jogar o tronco para trás para roubar no movimento.",
+        "Puxar só com os braços, sem iniciar pelas escápulas."
+      ],
+      "youtubeVideoId": "FepRH_MBX8E"
+    },
+    {
+      "id": "barbell_row",
+      "name": "Remada curvada com barra",
+      "group": "BACK",
+      "target": "Costas",
+      "steps": [
+        "Segure a barra com as palmas para baixo, na largura dos ombros, e flexione levemente os joelhos.",
+        "Incline o tronco à frente, entre 45° e quase paralelo ao chão, com a coluna neutra.",
+        "Puxe a barra em direção ao umbigo, aproximando as escápulas.",
+        "Desça a barra com controle, mantendo a mesma inclinação do tronco."
+      ],
+      "commonMistakes": [
+        "Arredondar a coluna durante a série.",
+        "Levantar o tronco a cada repetição para ajudar na puxada.",
+        "Usar impulso das pernas."
+      ],
+      "youtubeVideoId": "TfxJMertfsw"
+    },
+    {
+      "id": "seated_row",
+      "name": "Remada baixa com triângulo",
+      "group": "BACK",
+      "target": "Meio das costas",
+      "steps": [
+        "Sente-se com os pés apoiados e os joelhos levemente flexionados, segurando o triângulo.",
+        "Mantenha o tronco ereto e o peito aberto.",
+        "Puxe o triângulo em direção ao abdômen, juntando as escápulas no final.",
+        "Retorne estendendo os braços, sem curvar a coluna para a frente."
+      ],
+      "commonMistakes": [
+        "Balançar o tronco para a frente e para trás.",
+        "Elevar os ombros em direção às orelhas ao puxar.",
+        "Soltar o peso rápido na volta."
+      ],
+      "youtubeVideoId": "f8AVh4VBbos"
+    },
+    {
+      "id": "one_arm_row",
+      "name": "Remada unilateral com halter",
+      "group": "BACK",
+      "target": "Dorsais",
+      "steps": [
+        "Apoie um joelho e a mão do mesmo lado no banco, com as costas paralelas ao chão.",
+        "Segure o halter com o braço estendido e a palma voltada para o corpo.",
+        "Puxe o halter em direção ao quadril, mantendo o cotovelo próximo ao tronco.",
+        "Desça devagar até estender o braço. Complete a série e troque de lado."
+      ],
+      "commonMistakes": [
+        "Girar o tronco para subir o halter.",
+        "Puxar em direção ao peito em vez do quadril.",
+        "Encurtar a descida e perder o alongamento da dorsal."
+      ],
+      "youtubeVideoId": "m4h4jT9patY"
+    },
+    {
+      "id": "pull_up",
+      "name": "Barra fixa",
+      "group": "BACK",
+      "target": "Dorsais",
+      "steps": [
+        "Segure a barra com as palmas para a frente, um pouco além da largura dos ombros.",
+        "Fique pendurado com os braços estendidos e o abdômen contraído.",
+        "Puxe o corpo levando o peito em direção à barra, com os cotovelos apontando para baixo.",
+        "Desça de forma controlada até estender os braços novamente."
+      ],
+      "commonMistakes": [
+        "Balançar o corpo para ganhar impulso.",
+        "Fazer meia repetição, sem estender os braços embaixo.",
+        "Esticar o pescoço para o queixo passar da barra."
+      ],
+      "youtubeVideoId": "thg6cGXSlvY",
+      "isBodyWeight": true
+    },
+    {
+      "id": "barbell_curl",
+      "name": "Rosca direta com barra",
+      "group": "BICEPS",
+      "target": "Bíceps",
+      "steps": [
+        "Em pé, segure a barra com as palmas para cima, na largura dos ombros.",
+        "Mantenha os cotovelos junto ao corpo e o abdômen contraído.",
+        "Flexione os cotovelos, levando a barra até a altura do peito.",
+        "Desça devagar até estender os braços por completo."
+      ],
+      "commonMistakes": [
+        "Balançar o corpo para subir a barra.",
+        "Levar os cotovelos para a frente no final do movimento.",
+        "Não estender os braços por completo na descida."
+      ],
+      "youtubeVideoId": "hemxXmD6l4w"
+    },
+    {
+      "id": "hammer_curl",
+      "name": "Rosca martelo com halteres",
+      "group": "BICEPS",
+      "target": "Bíceps e antebraço",
+      "steps": [
+        "Em pé, segure os halteres ao lado do corpo com as palmas voltadas uma para a outra.",
+        "Mantenha os cotovelos fixos ao lado do tronco.",
+        "Suba os halteres sem girar os punhos, até a altura dos ombros.",
+        "Desça devagar, controlando o movimento."
+      ],
+      "commonMistakes": [
+        "Girar os punhos durante a subida.",
+        "Usar impulso do tronco.",
+        "Afastar os cotovelos do corpo."
+      ],
+      "youtubeVideoId": "OnNmaG_tZM4"
+    },
+    {
+      "id": "preacher_curl",
+      "name": "Rosca Scott",
+      "group": "BICEPS",
+      "target": "Bíceps",
+      "steps": [
+        "Sente-se no banco Scott com a parte de trás dos braços apoiada na almofada.",
+        "Segure a barra com as palmas para cima, na largura dos ombros.",
+        "Flexione os cotovelos levando a barra em direção aos ombros.",
+        "Desça devagar até quase estender os braços."
+      ],
+      "commonMistakes": [
+        "Estender totalmente e “soltar” o peso no fim da descida.",
+        "Tirar os braços da almofada para ajudar na subida.",
+        "Usar carga alta e encurtar a amplitude."
+      ],
+      "youtubeVideoId": "zpTK6eihdSA"
+    },
+    {
+      "id": "back_squat",
+      "name": "Agachamento livre com barra",
+      "group": "LEGS",
+      "target": "Quadríceps e glúteos",
+      "steps": [
+        "Apoie a barra sobre o trapézio e afaste os pés na largura dos ombros, com as pontas levemente para fora.",
+        "Inspire, contraia o abdômen e comece levando o quadril para trás e para baixo.",
+        "Desça até as coxas ficarem pelo menos paralelas ao chão, com os joelhos alinhados aos pés.",
+        "Suba empurrando o chão com o pé inteiro, mantendo o peito aberto."
+      ],
+      "commonMistakes": [
+        "Deixar os joelhos caírem para dentro.",
+        "Tirar os calcanhares do chão.",
+        "Arredondar a lombar no fundo do movimento."
+      ],
+      "youtubeVideoId": "qrZs_1K1CFI"
+    },
+    {
+      "id": "leg_press",
+      "name": "Leg press 45°",
+      "group": "LEGS",
+      "target": "Quadríceps",
+      "steps": [
+        "Sente-se com as costas e o quadril bem apoiados no encosto.",
+        "Posicione os pés na plataforma, afastados na largura do quadril.",
+        "Destrave e desça a plataforma flexionando os joelhos até cerca de 90°.",
+        "Empurre a plataforma de volta sem travar os joelhos no final."
+      ],
+      "commonMistakes": [
+        "Tirar o quadril do banco no fundo do movimento.",
+        "Estender por completo e travar os joelhos.",
+        "Deixar os joelhos se fecharem durante a subida."
+      ],
+      "youtubeVideoId": "waAxlYvtCcI"
+    },
+    {
+      "id": "stiff",
+      "name": "Stiff com barra",
+      "group": "LEGS",
+      "target": "Posteriores e glúteos",
+      "steps": [
+        "Em pé, segure a barra à frente das coxas com os joelhos levemente flexionados.",
+        "Leve o quadril para trás, descendo a barra rente às pernas com a coluna neutra.",
+        "Desça até sentir um bom alongamento atrás das coxas.",
+        "Suba contraindo glúteos e posteriores, levando o quadril à frente."
+      ],
+      "commonMistakes": [
+        "Arredondar as costas para descer mais.",
+        "Afastar a barra do corpo.",
+        "Flexionar demais os joelhos, transformando o exercício em um agachamento."
+      ],
+      "youtubeVideoId": "F8q6ZIizAcY"
+    },
+    {
+      "id": "leg_extension",
+      "name": "Cadeira extensora",
+      "group": "LEGS",
+      "target": "Quadríceps",
+      "steps": [
+        "Ajuste o encosto para que o joelho fique alinhado ao eixo da máquina.",
+        "Posicione o rolo logo acima dos tornozelos e segure as pegadas laterais.",
+        "Estenda os joelhos até quase travar, contraindo o quadríceps.",
+        "Desça de forma controlada, sem deixar o peso bater."
+      ],
+      "commonMistakes": [
+        "Tirar o quadril do banco para levantar mais peso.",
+        "Descer rápido, perdendo a tensão.",
+        "Usar a máquina com o joelho desalinhado do eixo."
+      ],
+      "youtubeVideoId": "y6juG3XuRe4"
+    },
+    {
+      "id": "leg_curl",
+      "name": "Mesa flexora",
+      "group": "LEGS",
+      "target": "Posteriores da coxa",
+      "steps": [
+        "Deite de bruços com os joelhos logo após a borda da mesa.",
+        "Posicione o rolo acima dos calcanhares e segure as pegadas.",
+        "Flexione os joelhos, trazendo o rolo em direção aos glúteos.",
+        "Retorne devagar até quase estender as pernas."
+      ],
+      "commonMistakes": [
+        "Levantar o quadril da mesa durante a flexão.",
+        "Usar impulso em vez de controlar o movimento.",
+        "Encurtar a amplitude na volta."
+      ],
+      "youtubeVideoId": "dMYsB4Eb2BY"
+    },
+    {
+      "id": "lunge",
+      "name": "Afundo com halteres",
+      "group": "LEGS",
+      "target": "Quadríceps e glúteos",
+      "steps": [
+        "Em pé, segure um halter em cada mão ao lado do corpo.",
+        "Dê um passo à frente mantendo o tronco ereto.",
+        "Desça até os dois joelhos formarem cerca de 90°, sem o joelho de trás encostar no chão.",
+        "Empurre com a perna da frente para voltar e alterne as pernas."
+      ],
+      "commonMistakes": [
+        "Deixar o joelho da frente cair para dentro.",
+        "Inclinar demais o tronco à frente.",
+        "Dar passos curtos demais, sobrecarregando o joelho."
+      ],
+      "youtubeVideoId": "-oIl0YJGf9c"
+    },
+    {
+      "id": "bulgarian_squat",
+      "name": "Agachamento búlgaro",
+      "group": "LEGS",
+      "target": "Quadríceps e glúteos",
+      "steps": [
+        "De costas para um banco, apoie o peito do pé de trás sobre ele.",
+        "Posicione o pé da frente a cerca de um passo do banco.",
+        "Desça o quadril na vertical até a coxa da frente ficar quase paralela ao chão.",
+        "Suba empurrando o chão com o pé da frente. Complete a série e troque de perna."
+      ],
+      "commonMistakes": [
+        "Posicionar o pé da frente perto demais do banco.",
+        "Deixar o joelho da frente cair para dentro.",
+        "Jogar o peso do corpo na perna de trás."
+      ],
+      "youtubeVideoId": "luFZWNBUMRc"
+    },
+    {
+      "id": "hip_thrust",
+      "name": "Elevação pélvica",
+      "group": "GLUTES",
+      "target": "Glúteos",
+      "steps": [
+        "Apoie a parte alta das costas em um banco e posicione a barra, com proteção, sobre o quadril.",
+        "Afaste os pés na largura do quadril, com os joelhos flexionados.",
+        "Eleve o quadril até o tronco ficar alinhado às coxas, contraindo os glúteos.",
+        "Desça devagar sem encostar o quadril no chão."
+      ],
+      "commonMistakes": [
+        "Arquear a lombar no topo em vez de contrair os glúteos.",
+        "Posicionar os pés longe demais, levando o trabalho para os posteriores.",
+        "Subir rápido e sem pausa na contração."
+      ],
+      "youtubeVideoId": "ptK0azwOXwM"
+    },
+    {
+      "id": "hip_abduction",
+      "name": "Cadeira abdutora",
+      "group": "GLUTES",
+      "target": "Glúteo médio",
+      "steps": [
+        "Sente-se com as costas apoiadas e as almofadas por fora dos joelhos.",
+        "Segure as pegadas laterais e mantenha o quadril firme no banco.",
+        "Afaste as pernas o máximo possível, contraindo a lateral dos glúteos.",
+        "Volte devagar, sem deixar as placas baterem."
+      ],
+      "commonMistakes": [
+        "Usar impulso para abrir as pernas.",
+        "Tirar o quadril do banco durante o movimento.",
+        "Voltar rápido demais, perdendo a tensão."
+      ],
+      "youtubeVideoId": "e2gmqTG1OgQ"
+    },
+    {
+      "id": "standing_calf_raise",
+      "name": "Panturrilha em pé na máquina",
+      "group": "CALVES",
+      "target": "Panturrilhas",
+      "steps": [
+        "Posicione os ombros sob os apoios e a ponta dos pés na borda da plataforma.",
+        "Deixe os calcanhares descerem até sentir a panturrilha alongar.",
+        "Suba na ponta dos pés o máximo possível e segure 1 segundo.",
+        "Desça devagar até a posição alongada."
+      ],
+      "commonMistakes": [
+        "Flexionar os joelhos para ajudar na subida.",
+        "Fazer repetições rápidas e curtas, “quicando”.",
+        "Não descer os calcanhares abaixo da plataforma."
+      ],
+      "youtubeVideoId": "of5Z7yj-HqY"
+    },
+    {
+      "id": "plank",
+      "name": "Prancha abdominal",
+      "group": "CORE",
+      "target": "Abdômen e core",
+      "steps": [
+        "Apoie os antebraços no chão, com os cotovelos alinhados abaixo dos ombros.",
+        "Estenda as pernas e apoie-se na ponta dos pés.",
+        "Contraia abdômen e glúteos, formando uma linha reta da cabeça aos calcanhares.",
+        "Mantenha a posição respirando normalmente durante todo o tempo."
+      ],
+      "commonMistakes": [
+        "Deixar o quadril cair, sobrecarregando a lombar.",
+        "Elevar demais o quadril.",
+        "Prender a respiração."
+      ],
+      "youtubeVideoId": "A3YYT8wvxHs",
+      "isIsometric": true,
+      "isBodyWeight": true
+    },
+    {
+      "id": "crunch",
+      "name": "Abdominal supra",
+      "group": "CORE",
+      "target": "Abdômen e core",
+      "steps": [
+        "Deite de costas com os joelhos flexionados e os pés apoiados no chão.",
+        "Cruze os braços no peito ou apoie as mãos atrás da cabeça, sem puxá-la.",
+        "Contraia o abdômen tirando as escápulas do chão.",
+        "Desça devagar, sem relaxar totalmente o abdômen."
+      ],
+      "commonMistakes": [
+        "Puxar o pescoço com as mãos.",
+        "Subir com impulso em vez de contrair o abdômen.",
+        "Prender a respiração durante as repetições."
+      ],
+      "youtubeVideoId": "t4PBYd481nk",
+      "isBodyWeight": true
+    }
+  ]
+}

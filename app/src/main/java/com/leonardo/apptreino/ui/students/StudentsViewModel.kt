@@ -1,20 +1,15 @@
 package com.leonardo.apptreino.ui.students
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.leonardo.apptreino.AppTreinoApplication
 import com.leonardo.apptreino.data.GymRepository
 import com.leonardo.apptreino.data.GymState
 import com.leonardo.apptreino.data.model.Goal
-import com.leonardo.apptreino.data.model.UiText
 import com.leonardo.apptreino.data.model.Workout
-import com.leonardo.apptreino.data.normalizeForSearch
 import com.leonardo.apptreino.domain.DayProgress
 import com.leonardo.apptreino.domain.ProgressCalculator
 import com.leonardo.apptreino.domain.WeekSummary
+import com.leonardo.apptreino.domain.normalizeForSearch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -29,22 +24,27 @@ data class StudentListItem(
     val goal: Goal,
     /** Posição na lista completa: define a cor do avatar. */
     val colorIndex: Int,
+    /** `null` quando hoje é dia de descanso do aluno. */
     val todayWorkout: Workout?,
     val todayLetter: Char?,
     val todayProgress: DayProgress?,
     val week: WeekSummary,
 )
 
+/** Estado da aba "Alunos". */
 data class StudentsUiState(
     val totalStudents: Int,
     val students: List<StudentListItem>,
     val query: String,
-)
+) {
+    /** Não há nenhum aluno cadastrado (diferente de "a busca não achou ninguém"). */
+    val hasNoStudents: Boolean get() = totalStudents == 0
+    val isSearchEmpty: Boolean get() = totalStudents > 0 && students.isEmpty()
+}
 
 /** ViewModel da aba "Alunos" (modo Coach): lista e busca por nome. */
 class StudentsViewModel(
     private val repository: GymRepository,
-    private val resolve: (UiText) -> String,
     private val clock: () -> LocalDate = LocalDate::now,
 ) : ViewModel() {
 
@@ -60,12 +60,12 @@ class StudentsViewModel(
 
     private fun buildState(state: GymState, query: String): StudentsUiState {
         val today = clock()
-        val normalizedQuery = query.trim().normalizeForSearch()
+        val normalizedQuery = query.normalizeForSearch()
         val items = state.students.mapIndexed { index, student ->
             val todayWorkout = student.workoutFor(today.dayOfWeek)
             StudentListItem(
                 id = student.id,
-                name = resolve(student.name),
+                name = student.name,
                 goal = student.goal,
                 colorIndex = index,
                 todayWorkout = todayWorkout,
@@ -79,14 +79,5 @@ class StudentsViewModel(
             students = items.filter { normalizedQuery.isEmpty() || it.name.normalizeForSearch().contains(normalizedQuery) },
             query = query,
         )
-    }
-
-    companion object {
-        val Factory = viewModelFactory {
-            initializer {
-                val app = this[APPLICATION_KEY] as AppTreinoApplication
-                StudentsViewModel(app.gymRepository, app.textResolver)
-            }
-        }
     }
 }

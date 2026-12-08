@@ -1,17 +1,10 @@
 package com.leonardo.apptreino.ui.exercise
 
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
-import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.leonardo.apptreino.AppTreinoApplication
-import com.leonardo.apptreino.data.ExerciseCatalog
+import com.leonardo.apptreino.data.DemoDataFactory
 import com.leonardo.apptreino.data.GymRepository
 import com.leonardo.apptreino.data.GymState
-import com.leonardo.apptreino.data.MockData
 import com.leonardo.apptreino.data.model.CatalogExercise
 import com.leonardo.apptreino.data.model.Load
 import com.leonardo.apptreino.data.model.PrescribedExercise
@@ -56,26 +49,19 @@ data class ExerciseDetailUiState(
 /**
  * ViewModel do detalhe do exercício e do REGISTRO DAS SÉRIES.
  *
- * - Os extras da Intent chegam automaticamente no [SavedStateHandle].
+ * - Recebe a rota da navegação (exercício + data) pelo construtor.
  * - Séries ainda não registradas guardam um "rascunho" local (o que o aluno ajustou
  *   com − / +). Ao registrar, o valor vai para o [GymRepository] e passa a aparecer
  *   também na aba "Hoje" e na evolução do aluno no painel do coach.
  * - Ao registrar TODAS as séries, o exercício fica feito automaticamente.
  */
 class ExerciseDetailViewModel(
-    savedStateHandle: SavedStateHandle,
+    private val prescribedId: String,
+    private val date: LocalDate,
     private val repository: GymRepository,
 ) : ViewModel() {
 
-    private val studentId = MockData.LEONARDO_ID
-
-    private val prescribedId: String =
-        savedStateHandle.get<String>(ExerciseDetailActivity.EXTRA_PRESCRIBED_ID).orEmpty()
-
-    private val date: LocalDate =
-        savedStateHandle.get<String>(ExerciseDetailActivity.EXTRA_DATE)
-            ?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
-            ?: LocalDate.now()
+    private val studentId = DemoDataFactory.LEONARDO_ID
 
     /** Rascunho das séries ainda não registradas: índice → valores ajustados. */
     private val drafts = MutableStateFlow<Map<Int, SetLog>>(emptyMap())
@@ -83,19 +69,17 @@ class ExerciseDetailViewModel(
     /** `null` se o exercício não existir mais (ex.: o coach removeu do treino). */
     val uiState: StateFlow<ExerciseDetailUiState?> =
         combine(repository.state, drafts) { state, drafts -> buildState(state, drafts) }
-            .stateIn(
-                viewModelScope,
-                SharingStarted.WhileSubscribed(5_000),
-                buildState(repository.state.value, drafts.value),
-            )
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), buildState(repository.state.value, drafts.value))
 
     // ------------------------------------------------------------------ Ações
 
+    /** Ajusta as repetições (ou segundos) de uma série: [direction] = -1 ou +1. */
     fun changeReps(index: Int, direction: Int) = updateSet(index) { row ->
         val step = if (row.isIsometric) SECONDS_STEP else REPS_STEP
         SetLog(reps = (row.reps + direction * step).coerceIn(1, MAX_REPS), loadKg = row.loadKg)
     }
 
+    /** Ajusta a carga de uma série: [direction] = -1 ou +1. */
     fun changeLoad(index: Int, direction: Int) = updateSet(index) { row ->
         SetLog(reps = row.reps, loadKg = (row.loadKg + direction * LOAD_STEP_KG).coerceIn(0.0, MAX_LOAD_KG))
     }
@@ -121,8 +105,7 @@ class ExerciseDetailViewModel(
         } else {
             val rows = state.sets.associateBy { it.index }
             repository.completeExercise(studentId, date, state.workout.id, state.exercise) { index ->
-                val row = rows.getValue(index)
-                SetLog(row.reps, row.loadKg)
+                rows[index]?.let { SetLog(it.reps, it.loadKg) } ?: SetLog(state.exercise.targetReps, state.exercise.load.kilograms)
             }
             drafts.value = emptyMap()
         }
@@ -146,8 +129,9 @@ class ExerciseDetailViewModel(
         val student = state.student(studentId) ?: return null
         val workout = student.workouts.firstOrNull { w -> w.exercises.any { it.id == prescribedId } } ?: return null
         val exerciseIndex = workout.exercises.indexOfFirst { it.id == prescribedId }
-        val exercise = workout.exercises[exerciseIndex]
-        val catalog = ExerciseCatalog.find(exercise.catalogId) ?: return null
+        val exercise = workout.exercises.getOrNull(exerciseIndex) ?: return null
+        val catalog = state.exercise(exercise.catalogId) ?: return null
+        val letter = student.letterOf(workout.id) ?: return null
         val logged = state.exerciseLog(studentId, date, prescribedId)?.sets.orEmpty()
 
         val rows = (0 until exercise.sets).map { index ->
@@ -163,7 +147,7 @@ class ExerciseDetailViewModel(
         }
         return ExerciseDetailUiState(
             workout = workout,
-            letter = student.letterOf(workout.id),
+            letter = letter,
             exercise = exercise,
             catalog = catalog,
             position = exerciseIndex + 1,
@@ -171,21 +155,11 @@ class ExerciseDetailViewModel(
         )
     }
 
-    companion object {
-        private const val REPS_STEP = 1
-        private const val SECONDS_STEP = 5
-        private const val LOAD_STEP_KG = 1.0
-        private const val MAX_REPS = 600
-        private const val MAX_LOAD_KG = 500.0
-
-        val Factory = viewModelFactory {
-            initializer {
-                val app = this[APPLICATION_KEY] as AppTreinoApplication
-                ExerciseDetailViewModel(
-                    savedStateHandle = createSavedStateHandle(),
-                    repository = app.gymRepository,
-                )
-            }
-        }
+    private companion object {
+        const val REPS_STEP = 1
+        const val SECONDS_STEP = 5
+        const val LOAD_STEP_KG = 1.0
+        const val MAX_REPS = 600
+        const val MAX_LOAD_KG = 500.0
     }
 }

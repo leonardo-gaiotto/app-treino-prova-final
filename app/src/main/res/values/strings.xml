@@ -72,7 +72,6 @@
     <string name="workout_title">Treino %1$s</string>
     <string name="cardio_summary">%1$s · %2$s</string>
     <string name="set_value_with_load">%1$s × %2$s</string>
-    <string name="digits_decimal" translatable="false">0123456789,.</string>
     <plurals name="exercise_count">
         <item quantity="one">%d exercício</item>
         <item quantity="other">%d exercícios</item>
@@ -184,7 +183,6 @@
 
     <string name="profile_coach_overline">Seu coach</string>
     <string name="coach_name">Rafael Moura</string>
-    <string name="coach_initials">RM</string>
     <string name="coach_role">Personal trainer · Musculação e hipertrofia</string>
     <string name="coach_message">“Constância vence intensidade. Faça o simples bem feito todos os dias e os resultados vêm.”</string>
 
@@ -212,7 +210,7 @@
          Diálogos e mensagens
          ============================================================ -->
     <string name="dialog_reset_demo_title">Restaurar a demonstração?</string>
-    <string name="dialog_reset_demo_message">Alunos, treinos e registros voltarão ao estado inicial. Como os dados ficam só na memória, isso também acontece ao fechar o app.</string>
+    <string name="dialog_reset_demo_message">Alunos, treinos e registros voltarão ao estado inicial. Tudo o que foi registrado neste aparelho será apagado.</string>
     <string name="dialog_reset_day_title">Reiniciar este treino?</string>
     <string name="dialog_reset_day_message">Os exercícios e o cardio deste dia voltarão a ficar pendentes.</string>
     <string name="dialog_delete_workout_title">Excluir o %1$s?</string>
@@ -222,7 +220,6 @@
     <string name="action_restart">Reiniciar</string>
     <string name="action_restore">Restaurar</string>
     <string name="action_cancel">Cancelar</string>
-    <string name="action_confirm">Salvar</string>
     <string name="action_delete">Excluir</string>
     <string name="action_discard">Descartar</string>
     <string name="action_keep_editing">Continuar editando</string>
@@ -233,7 +230,6 @@
     <string name="message_workout_saved">Treino salvo</string>
     <string name="message_workout_deleted">Treino excluído</string>
     <string name="error_open_video">Não foi possível abrir o vídeo. Verifique se há um navegador instalado.</string>
-    <string name="error_exercise_not_found">Exercício não encontrado.</string>
 
     <!-- ============================================================
          Tela: Detalhe do exercício
@@ -248,7 +244,6 @@
     <string name="section_mistakes">Erros comuns</string>
     <string name="section_coach_note">Observação do coach</string>
     <string name="action_watch_youtube">Assistir no YouTube</string>
-    <string name="action_mark_done">Marcar como feito</string>
     <string name="action_done">Feito</string>
     <string name="action_complete_exercise">Concluir exercício</string>
 
@@ -289,7 +284,6 @@
     <string name="cd_unregister_set">Desfazer o registro da série %1$d</string>
     <string name="cd_edit_workout">Editar %1$s</string>
     <string name="cd_delete_workout">Excluir %1$s</string>
-    <string name="cd_reorder">Arrastar para reordenar %1$s</string>
     <string name="cd_remove">Remover %1$s</string>
     <string name="cd_add_exercise">Adicionar %1$s ao treino</string>
     <string name="cd_evolution_chart">Gráfico de evolução de %1$s: %2$s desde a primeira sessão</string>
@@ -357,7 +351,6 @@
     <string name="delta_negative">−%1$s</string>
     <string name="delta_none">Sem variação</string>
 
-    <string name="history_title">Evolução do exercício</string>
     <string name="history_metric_subtitle">%1$s por sessão</string>
     <string name="history_stat_current">Atual</string>
     <string name="history_stat_change">Variação</string>
@@ -377,7 +370,7 @@
     <string name="editor_days_helper">Um treino por dia. Dias marcados com a letra de outro treino já estão ocupados.</string>
     <string name="editor_day_taken">%1$s · %2$s</string>
     <string name="editor_exercises_title">Exercícios</string>
-    <string name="editor_exercises_helper">Toque para editar · arraste pela alça para reordenar</string>
+    <string name="editor_exercises_helper">Toque para editar · use as setas para mudar a ordem</string>
     <string name="editor_exercises_empty">Nenhum exercício ainda. Toque em Adicionar para escolher no catálogo.</string>
     <string name="editor_cardio_title">Cardio</string>
     <string name="editor_cardio_empty">Nenhum cardio neste treino (opcional).</string>
@@ -457,454 +450,36 @@
     <string name="intensity_moderate">Moderada</string>
     <string name="intensity_high">Alta</string>
 
-    <!-- ============================================================
-         Dados de demonstração (alunos, treinos e observações)
-         ============================================================ -->
-    <string name="mock_student_leonardo">Leonardo</string>
-    <string name="mock_student_ana">Ana Souza</string>
-    <string name="mock_student_bruno">Bruno Lima</string>
-    <string name="mock_student_carla">Carla Mendes</string>
-    <string name="mock_student_diego">Diego Santos</string>
+    <!-- Estados de carregamento, erro e conteúdo não encontrado -->
+    <string name="loading_title">Preparando seus treinos</string>
+    <string name="loading_message">Carregando os dados salvos no aparelho…</string>
+    <string name="error_load_title">Não foi possível carregar os dados</string>
+    <string name="error_load_corrupted">Os dados salvos neste aparelho estão danificados. Tente de novo ou restaure os dados de demonstração.</string>
+    <string name="error_load_read">Houve um erro ao ler o armazenamento do aparelho. Tente novamente.</string>
+    <string name="error_load_simulated">Este é um erro simulado pelo Perfil, para demonstrar a tela de erro. Toque em Tentar novamente.</string>
+    <string name="action_retry">Tentar novamente</string>
+    <string name="action_restore_demo">Restaurar dados de demonstração</string>
+    <string name="message_save_failed">Não foi possível salvar as alterações no aparelho.</string>
+    <string name="not_found_title">Conteúdo não encontrado</string>
+    <string name="not_found_message">Este item não existe mais. Ele pode ter sido removido ou os dados podem ter sido restaurados.</string>
+    <string name="action_back">Voltar</string>
 
-    <string name="mock_notes_leonardo">Foco em ganhar massa magra. Treina à noite, depois da faculdade.</string>
-    <string name="mock_notes_ana">Dor leve no joelho direito: evitar impacto e saltos.</string>
-    <string name="mock_notes_diego">Hipertensão controlada: priorizar cargas moderadas e respiração contínua.</string>
+    <!-- Perfil · área de demonstração -->
+    <string name="profile_demo_title">Área de demonstração</string>
+    <string name="profile_demo_subtitle">Ferramentas para ver os estados do app</string>
+    <string name="setting_reload">Recarregar dados</string>
+    <string name="setting_reload_summary">Lê de novo os dados salvos (mostra a tela de carregamento)</string>
+    <string name="setting_simulate_error">Simular erro ao carregar</string>
+    <string name="setting_simulate_error_summary">Mostra a tela de erro com a opção de tentar novamente</string>
 
-    <string name="mock_workout_push">Peito, ombros e tríceps</string>
-    <string name="mock_workout_pull">Costas e bíceps</string>
-    <string name="mock_workout_legs">Pernas e core</string>
-    <string name="mock_workout_full_body_1">Corpo todo · ênfase em pernas</string>
-    <string name="mock_workout_full_body_2">Corpo todo · ênfase em costas</string>
-    <string name="mock_workout_strength_conditioning">Força e condicionamento</string>
-    <string name="mock_workout_core_cardio">Core e cardio</string>
-    <string name="mock_workout_lower_push">Inferiores e empurrar</string>
-    <string name="mock_workout_posterior_pull">Posterior e puxar</string>
-    <string name="mock_workout_health">Saúde e mobilidade</string>
-
-    <string name="mock_cardio_note_finisher">Ao final do treino, num ritmo que ainda permita conversar.</string>
-    <string name="mock_cardio_note_knee">Elíptico no lugar da esteira para poupar o joelho.</string>
-    <string name="mock_cardio_note_walk">Caminhada em ritmo confortável, com leve inclinação.</string>
-    <string name="mock_note_carla_squat">Use o cinto nas duas últimas séries e peça ajuda de um parceiro.</string>
-
-    <!-- ============================================================
-         Grupos musculares
-         ============================================================ -->
-    <string name="muscle_chest">Peitoral</string>
-    <string name="muscle_upper_chest">Peitoral superior</string>
-    <string name="muscle_shoulders">Ombros</string>
-    <string name="muscle_side_delts">Deltoide lateral</string>
-    <string name="muscle_rear_delts">Deltoide posterior</string>
-    <string name="muscle_triceps">Tríceps</string>
-    <string name="muscle_lats">Dorsais</string>
-    <string name="muscle_back">Costas</string>
-    <string name="muscle_mid_back">Meio das costas</string>
-    <string name="muscle_biceps">Bíceps</string>
-    <string name="muscle_biceps_forearm">Bíceps e antebraço</string>
-    <string name="muscle_quads_glutes">Quadríceps e glúteos</string>
-    <string name="muscle_quads">Quadríceps</string>
-    <string name="muscle_hamstrings">Posteriores da coxa</string>
-    <string name="muscle_hamstrings_glutes">Posteriores e glúteos</string>
-    <string name="muscle_calves">Panturrilhas</string>
-    <string name="muscle_core">Abdômen e core</string>
-    <string name="muscle_triceps_chest">Tríceps e peitoral</string>
-    <string name="muscle_glutes">Glúteos</string>
-    <string name="muscle_glute_medius">Glúteo médio</string>
-
-    <!-- ============================================================
-         Exercícios — Treino A (peito, ombros e tríceps)
-         ============================================================ -->
-    <string name="ex_bench_press_name">Supino reto com barra</string>
-    <string-array name="ex_bench_press_steps">
-        <item>Deite no banco com os olhos alinhados à barra e os pés firmes no chão.</item>
-        <item>Segure a barra com as mãos um pouco além da largura dos ombros e junte as escápulas.</item>
-        <item>Desça a barra com controle até a linha do peito, com os cotovelos a cerca de 45° do tronco.</item>
-        <item>Empurre a barra de volta até estender os braços, sem travar os cotovelos.</item>
-    </string-array>
-    <string-array name="ex_bench_press_mistakes">
-        <item>Tirar o quadril do banco para conseguir subir a carga.</item>
-        <item>Quicar a barra no peito em vez de controlar a descida.</item>
-        <item>Abrir demais os cotovelos (90°), sobrecarregando os ombros.</item>
-    </string-array>
-    <string name="ex_bench_press_note">Controle a descida em 2 segundos. Nas duas últimas séries, peça para alguém ficar de apoio.</string>
-
-    <string name="ex_incline_db_press_name">Supino inclinado com halteres</string>
-    <string-array name="ex_incline_db_press_steps">
-        <item>Ajuste o banco entre 30° e 45° e sente-se com os halteres apoiados nas coxas.</item>
-        <item>Deite levando os halteres à altura do peito, com as palmas voltadas para a frente.</item>
-        <item>Empurre os halteres para cima e levemente para dentro, até quase se tocarem.</item>
-        <item>Desça devagar até sentir um bom alongamento do peitoral.</item>
-    </string-array>
-    <string-array name="ex_incline_db_press_mistakes">
-        <item>Usar inclinação alta demais, transferindo o trabalho para os ombros.</item>
-        <item>Bater os halteres no topo do movimento.</item>
-        <item>Descer rápido e sem controle, perdendo a tensão no peito.</item>
-    </string-array>
-
-    <string name="ex_pec_deck_name">Crucifixo na máquina</string>
-    <string-array name="ex_pec_deck_steps">
-        <item>Regule o banco para que as pegadas fiquem na altura do meio do peito.</item>
-        <item>Sente-se com as costas totalmente apoiadas e os cotovelos levemente flexionados.</item>
-        <item>Feche os braços à frente do corpo, contraindo o peitoral.</item>
-        <item>Volte devagar até sentir o alongamento, sem deixar as placas baterem.</item>
-    </string-array>
-    <string-array name="ex_pec_deck_mistakes">
-        <item>Afastar as costas do encosto durante o movimento.</item>
-        <item>Voltar rápido demais, deixando o peso “cair”.</item>
-        <item>Usar carga excessiva e encurtar a amplitude.</item>
-    </string-array>
-    <string name="ex_pec_deck_note">Segure 1 segundo com os braços fechados para sentir bem o peitoral.</string>
-
-    <string name="ex_db_shoulder_press_name">Desenvolvimento com halteres</string>
-    <string-array name="ex_db_shoulder_press_steps">
-        <item>Sente-se no banco com encosto a 90° e mantenha a lombar bem apoiada.</item>
-        <item>Posicione os halteres na altura das orelhas, com os cotovelos levemente à frente do corpo.</item>
-        <item>Empurre os halteres para cima até quase estender os braços.</item>
-        <item>Desça de forma controlada até a posição inicial.</item>
-    </string-array>
-    <string-array name="ex_db_shoulder_press_mistakes">
-        <item>Arquear demais a lombar para empurrar o peso.</item>
-        <item>Descer pouco os halteres, reduzindo a amplitude.</item>
-        <item>Deixar os cotovelos muito para trás, forçando a articulação do ombro.</item>
-    </string-array>
-
-    <string name="ex_lateral_raise_name">Elevação lateral com halteres</string>
-    <string-array name="ex_lateral_raise_steps">
-        <item>Fique em pé com os halteres ao lado do corpo e o tronco levemente inclinado à frente.</item>
-        <item>Mantenha os cotovelos levemente flexionados durante toda a série.</item>
-        <item>Eleve os braços pela lateral até a altura dos ombros, conduzindo pelos cotovelos.</item>
-        <item>Desça devagar, sem deixar os halteres encostarem no corpo.</item>
-    </string-array>
-    <string-array name="ex_lateral_raise_mistakes">
-        <item>Balançar o tronco para ganhar impulso.</item>
-        <item>Subir os halteres acima da linha dos ombros, envolvendo o trapézio.</item>
-        <item>Girar os punhos com o dedo mínimo para cima.</item>
-    </string-array>
-    <string name="ex_lateral_raise_note">Carga leve e técnica limpa. Se precisar balançar o corpo, reduza o peso.</string>
-
-    <string name="ex_rope_pushdown_name">Tríceps na polia com corda</string>
-    <string-array name="ex_rope_pushdown_steps">
-        <item>De frente para a polia, segure a corda com as palmas voltadas uma para a outra.</item>
-        <item>Mantenha os cotovelos colados ao tronco e incline levemente o corpo à frente.</item>
-        <item>Estenda os cotovelos, abrindo a corda para os lados no final do movimento.</item>
-        <item>Retorne devagar até os antebraços passarem um pouco da linha paralela ao chão.</item>
-    </string-array>
-    <string-array name="ex_rope_pushdown_mistakes">
-        <item>Afastar os cotovelos do corpo durante a execução.</item>
-        <item>Usar o peso do corpo para empurrar a carga.</item>
-        <item>Encurtar a volta, perdendo amplitude.</item>
-    </string-array>
-
-    <string name="ex_overhead_extension_name">Tríceps francês com halter</string>
-    <string-array name="ex_overhead_extension_steps">
-        <item>Sentado com a coluna apoiada, segure um halter com as duas mãos acima da cabeça.</item>
-        <item>Mantenha os cotovelos apontados para a frente e próximos à cabeça.</item>
-        <item>Flexione os cotovelos descendo o halter atrás da cabeça, com controle.</item>
-        <item>Estenda os braços de volta à posição inicial, contraindo o tríceps.</item>
-    </string-array>
-    <string-array name="ex_overhead_extension_mistakes">
-        <item>Abrir os cotovelos para os lados.</item>
-        <item>Arquear a lombar ao estender os braços.</item>
-        <item>Descer rápido demais, estressando os cotovelos.</item>
-    </string-array>
-
-    <!-- ============================================================
-         Exercícios — Treino B (costas e bíceps)
-         ============================================================ -->
-    <string name="ex_lat_pulldown_name">Puxada frontal</string>
-    <string-array name="ex_lat_pulldown_steps">
-        <item>Ajuste o apoio das coxas e segure a barra com pegada aberta, um pouco além dos ombros.</item>
-        <item>Incline levemente o tronco para trás e mantenha o peito aberto.</item>
-        <item>Puxe a barra até a parte alta do peito, levando os cotovelos para baixo e para trás.</item>
-        <item>Volte devagar até estender os braços, sentindo as costas alongarem.</item>
-    </string-array>
-    <string-array name="ex_lat_pulldown_mistakes">
-        <item>Puxar a barra atrás da nuca.</item>
-        <item>Jogar o tronco para trás para roubar no movimento.</item>
-        <item>Puxar só com os braços, sem iniciar pelas escápulas.</item>
-    </string-array>
-    <string name="ex_lat_pulldown_note">Pense em levar os cotovelos até o bolso da calça, e não em puxar com as mãos.</string>
-
-    <string name="ex_barbell_row_name">Remada curvada com barra</string>
-    <string-array name="ex_barbell_row_steps">
-        <item>Segure a barra com as palmas para baixo, na largura dos ombros, e flexione levemente os joelhos.</item>
-        <item>Incline o tronco à frente, entre 45° e quase paralelo ao chão, com a coluna neutra.</item>
-        <item>Puxe a barra em direção ao umbigo, aproximando as escápulas.</item>
-        <item>Desça a barra com controle, mantendo a mesma inclinação do tronco.</item>
-    </string-array>
-    <string-array name="ex_barbell_row_mistakes">
-        <item>Arredondar a coluna durante a série.</item>
-        <item>Levantar o tronco a cada repetição para ajudar na puxada.</item>
-        <item>Usar impulso das pernas.</item>
-    </string-array>
-
-    <string name="ex_seated_row_name">Remada baixa com triângulo</string>
-    <string-array name="ex_seated_row_steps">
-        <item>Sente-se com os pés apoiados e os joelhos levemente flexionados, segurando o triângulo.</item>
-        <item>Mantenha o tronco ereto e o peito aberto.</item>
-        <item>Puxe o triângulo em direção ao abdômen, juntando as escápulas no final.</item>
-        <item>Retorne estendendo os braços, sem curvar a coluna para a frente.</item>
-    </string-array>
-    <string-array name="ex_seated_row_mistakes">
-        <item>Balançar o tronco para a frente e para trás.</item>
-        <item>Elevar os ombros em direção às orelhas ao puxar.</item>
-        <item>Soltar o peso rápido na volta.</item>
-    </string-array>
-
-    <string name="ex_one_arm_row_name">Remada unilateral com halter</string>
-    <string-array name="ex_one_arm_row_steps">
-        <item>Apoie um joelho e a mão do mesmo lado no banco, com as costas paralelas ao chão.</item>
-        <item>Segure o halter com o braço estendido e a palma voltada para o corpo.</item>
-        <item>Puxe o halter em direção ao quadril, mantendo o cotovelo próximo ao tronco.</item>
-        <item>Desça devagar até estender o braço. Complete a série e troque de lado.</item>
-    </string-array>
-    <string-array name="ex_one_arm_row_mistakes">
-        <item>Girar o tronco para subir o halter.</item>
-        <item>Puxar em direção ao peito em vez do quadril.</item>
-        <item>Encurtar a descida e perder o alongamento da dorsal.</item>
-    </string-array>
-
-    <string name="ex_face_pull_name">Face pull na polia</string>
-    <string-array name="ex_face_pull_steps">
-        <item>Ajuste a polia na altura do rosto e segure a corda com as palmas para baixo.</item>
-        <item>Dê um passo para trás, com os braços estendidos e o corpo firme.</item>
-        <item>Puxe a corda em direção ao rosto, abrindo as mãos e levando os cotovelos para trás e para cima.</item>
-        <item>Segure um instante e retorne de forma controlada.</item>
-    </string-array>
-    <string-array name="ex_face_pull_mistakes">
-        <item>Usar carga alta e compensar com o tronco.</item>
-        <item>Deixar os cotovelos abaixo da linha das mãos.</item>
-        <item>Fazer o movimento rápido, sem pausa na contração.</item>
-    </string-array>
-    <string name="ex_face_pull_note">É um exercício para a saúde do ombro: priorize a contração, não a carga.</string>
-
-    <string name="ex_barbell_curl_name">Rosca direta com barra</string>
-    <string-array name="ex_barbell_curl_steps">
-        <item>Em pé, segure a barra com as palmas para cima, na largura dos ombros.</item>
-        <item>Mantenha os cotovelos junto ao corpo e o abdômen contraído.</item>
-        <item>Flexione os cotovelos, levando a barra até a altura do peito.</item>
-        <item>Desça devagar até estender os braços por completo.</item>
-    </string-array>
-    <string-array name="ex_barbell_curl_mistakes">
-        <item>Balançar o corpo para subir a barra.</item>
-        <item>Levar os cotovelos para a frente no final do movimento.</item>
-        <item>Não estender os braços por completo na descida.</item>
-    </string-array>
-
-    <string name="ex_hammer_curl_name">Rosca martelo com halteres</string>
-    <string-array name="ex_hammer_curl_steps">
-        <item>Em pé, segure os halteres ao lado do corpo com as palmas voltadas uma para a outra.</item>
-        <item>Mantenha os cotovelos fixos ao lado do tronco.</item>
-        <item>Suba os halteres sem girar os punhos, até a altura dos ombros.</item>
-        <item>Desça devagar, controlando o movimento.</item>
-    </string-array>
-    <string-array name="ex_hammer_curl_mistakes">
-        <item>Girar os punhos durante a subida.</item>
-        <item>Usar impulso do tronco.</item>
-        <item>Afastar os cotovelos do corpo.</item>
-    </string-array>
-
-    <!-- ============================================================
-         Exercícios — Treino C (pernas e core)
-         ============================================================ -->
-    <string name="ex_back_squat_name">Agachamento livre com barra</string>
-    <string-array name="ex_back_squat_steps">
-        <item>Apoie a barra sobre o trapézio e afaste os pés na largura dos ombros, com as pontas levemente para fora.</item>
-        <item>Inspire, contraia o abdômen e comece levando o quadril para trás e para baixo.</item>
-        <item>Desça até as coxas ficarem pelo menos paralelas ao chão, com os joelhos alinhados aos pés.</item>
-        <item>Suba empurrando o chão com o pé inteiro, mantendo o peito aberto.</item>
-    </string-array>
-    <string-array name="ex_back_squat_mistakes">
-        <item>Deixar os joelhos caírem para dentro.</item>
-        <item>Tirar os calcanhares do chão.</item>
-        <item>Arredondar a lombar no fundo do movimento.</item>
-    </string-array>
-    <string name="ex_back_squat_note">Faça 2 séries leves de aquecimento. Desça só até onde a coluna se mantiver neutra.</string>
-
-    <string name="ex_leg_press_name">Leg press 45°</string>
-    <string-array name="ex_leg_press_steps">
-        <item>Sente-se com as costas e o quadril bem apoiados no encosto.</item>
-        <item>Posicione os pés na plataforma, afastados na largura do quadril.</item>
-        <item>Destrave e desça a plataforma flexionando os joelhos até cerca de 90°.</item>
-        <item>Empurre a plataforma de volta sem travar os joelhos no final.</item>
-    </string-array>
-    <string-array name="ex_leg_press_mistakes">
-        <item>Tirar o quadril do banco no fundo do movimento.</item>
-        <item>Estender por completo e travar os joelhos.</item>
-        <item>Deixar os joelhos se fecharem durante a subida.</item>
-    </string-array>
-
-    <string name="ex_stiff_name">Stiff com barra</string>
-    <string-array name="ex_stiff_steps">
-        <item>Em pé, segure a barra à frente das coxas com os joelhos levemente flexionados.</item>
-        <item>Leve o quadril para trás, descendo a barra rente às pernas com a coluna neutra.</item>
-        <item>Desça até sentir um bom alongamento atrás das coxas.</item>
-        <item>Suba contraindo glúteos e posteriores, levando o quadril à frente.</item>
-    </string-array>
-    <string-array name="ex_stiff_mistakes">
-        <item>Arredondar as costas para descer mais.</item>
-        <item>Afastar a barra do corpo.</item>
-        <item>Flexionar demais os joelhos, transformando o exercício em um agachamento.</item>
-    </string-array>
-    <string name="ex_stiff_note">Joelhos levemente flexionados o tempo todo; a barra desliza rente às pernas.</string>
-
-    <string name="ex_leg_extension_name">Cadeira extensora</string>
-    <string-array name="ex_leg_extension_steps">
-        <item>Ajuste o encosto para que o joelho fique alinhado ao eixo da máquina.</item>
-        <item>Posicione o rolo logo acima dos tornozelos e segure as pegadas laterais.</item>
-        <item>Estenda os joelhos até quase travar, contraindo o quadríceps.</item>
-        <item>Desça de forma controlada, sem deixar o peso bater.</item>
-    </string-array>
-    <string-array name="ex_leg_extension_mistakes">
-        <item>Tirar o quadril do banco para levantar mais peso.</item>
-        <item>Descer rápido, perdendo a tensão.</item>
-        <item>Usar a máquina com o joelho desalinhado do eixo.</item>
-    </string-array>
-
-    <string name="ex_leg_curl_name">Mesa flexora</string>
-    <string-array name="ex_leg_curl_steps">
-        <item>Deite de bruços com os joelhos logo após a borda da mesa.</item>
-        <item>Posicione o rolo acima dos calcanhares e segure as pegadas.</item>
-        <item>Flexione os joelhos, trazendo o rolo em direção aos glúteos.</item>
-        <item>Retorne devagar até quase estender as pernas.</item>
-    </string-array>
-    <string-array name="ex_leg_curl_mistakes">
-        <item>Levantar o quadril da mesa durante a flexão.</item>
-        <item>Usar impulso em vez de controlar o movimento.</item>
-        <item>Encurtar a amplitude na volta.</item>
-    </string-array>
-
-    <string name="ex_standing_calf_raise_name">Panturrilha em pé na máquina</string>
-    <string-array name="ex_standing_calf_raise_steps">
-        <item>Posicione os ombros sob os apoios e a ponta dos pés na borda da plataforma.</item>
-        <item>Deixe os calcanhares descerem até sentir a panturrilha alongar.</item>
-        <item>Suba na ponta dos pés o máximo possível e segure 1 segundo.</item>
-        <item>Desça devagar até a posição alongada.</item>
-    </string-array>
-    <string-array name="ex_standing_calf_raise_mistakes">
-        <item>Flexionar os joelhos para ajudar na subida.</item>
-        <item>Fazer repetições rápidas e curtas, “quicando”.</item>
-        <item>Não descer os calcanhares abaixo da plataforma.</item>
-    </string-array>
-    <string name="ex_standing_calf_raise_note">Faça uma pausa de 1 segundo embaixo para eliminar o efeito elástico.</string>
-
-    <string name="ex_plank_name">Prancha abdominal</string>
-    <string-array name="ex_plank_steps">
-        <item>Apoie os antebraços no chão, com os cotovelos alinhados abaixo dos ombros.</item>
-        <item>Estenda as pernas e apoie-se na ponta dos pés.</item>
-        <item>Contraia abdômen e glúteos, formando uma linha reta da cabeça aos calcanhares.</item>
-        <item>Mantenha a posição respirando normalmente durante todo o tempo.</item>
-    </string-array>
-    <string-array name="ex_plank_mistakes">
-        <item>Deixar o quadril cair, sobrecarregando a lombar.</item>
-        <item>Elevar demais o quadril.</item>
-        <item>Prender a respiração.</item>
-    </string-array>
-
-    <!-- ============================================================
-         Exercícios extras do catálogo
-         ============================================================ -->
-    <string name="ex_pull_up_name">Barra fixa</string>
-    <string-array name="ex_pull_up_steps">
-        <item>Segure a barra com as palmas para a frente, um pouco além da largura dos ombros.</item>
-        <item>Fique pendurado com os braços estendidos e o abdômen contraído.</item>
-        <item>Puxe o corpo levando o peito em direção à barra, com os cotovelos apontando para baixo.</item>
-        <item>Desça de forma controlada até estender os braços novamente.</item>
-    </string-array>
-    <string-array name="ex_pull_up_mistakes">
-        <item>Balançar o corpo para ganhar impulso.</item>
-        <item>Fazer meia repetição, sem estender os braços embaixo.</item>
-        <item>Esticar o pescoço para o queixo passar da barra.</item>
-    </string-array>
-
-    <string name="ex_dips_name">Mergulho nas paralelas</string>
-    <string-array name="ex_dips_steps">
-        <item>Apoie as mãos nas barras paralelas e sustente o corpo com os braços estendidos.</item>
-        <item>Mantenha o tronco levemente inclinado à frente e os ombros longe das orelhas.</item>
-        <item>Desça flexionando os cotovelos até cerca de 90°.</item>
-        <item>Empurre as barras para voltar à posição inicial.</item>
-    </string-array>
-    <string-array name="ex_dips_mistakes">
-        <item>Descer demais, forçando a frente dos ombros.</item>
-        <item>Abrir muito os cotovelos para os lados.</item>
-        <item>Encolher os ombros durante a descida.</item>
-    </string-array>
-
-    <string name="ex_lunge_name">Afundo com halteres</string>
-    <string-array name="ex_lunge_steps">
-        <item>Em pé, segure um halter em cada mão ao lado do corpo.</item>
-        <item>Dê um passo à frente mantendo o tronco ereto.</item>
-        <item>Desça até os dois joelhos formarem cerca de 90°, sem o joelho de trás encostar no chão.</item>
-        <item>Empurre com a perna da frente para voltar e alterne as pernas.</item>
-    </string-array>
-    <string-array name="ex_lunge_mistakes">
-        <item>Deixar o joelho da frente cair para dentro.</item>
-        <item>Inclinar demais o tronco à frente.</item>
-        <item>Dar passos curtos demais, sobrecarregando o joelho.</item>
-    </string-array>
-
-    <string name="ex_bulgarian_squat_name">Agachamento búlgaro</string>
-    <string-array name="ex_bulgarian_squat_steps">
-        <item>De costas para um banco, apoie o peito do pé de trás sobre ele.</item>
-        <item>Posicione o pé da frente a cerca de um passo do banco.</item>
-        <item>Desça o quadril na vertical até a coxa da frente ficar quase paralela ao chão.</item>
-        <item>Suba empurrando o chão com o pé da frente. Complete a série e troque de perna.</item>
-    </string-array>
-    <string-array name="ex_bulgarian_squat_mistakes">
-        <item>Posicionar o pé da frente perto demais do banco.</item>
-        <item>Deixar o joelho da frente cair para dentro.</item>
-        <item>Jogar o peso do corpo na perna de trás.</item>
-    </string-array>
-
-    <string name="ex_hip_thrust_name">Elevação pélvica</string>
-    <string-array name="ex_hip_thrust_steps">
-        <item>Apoie a parte alta das costas em um banco e posicione a barra, com proteção, sobre o quadril.</item>
-        <item>Afaste os pés na largura do quadril, com os joelhos flexionados.</item>
-        <item>Eleve o quadril até o tronco ficar alinhado às coxas, contraindo os glúteos.</item>
-        <item>Desça devagar sem encostar o quadril no chão.</item>
-    </string-array>
-    <string-array name="ex_hip_thrust_mistakes">
-        <item>Arquear a lombar no topo em vez de contrair os glúteos.</item>
-        <item>Posicionar os pés longe demais, levando o trabalho para os posteriores.</item>
-        <item>Subir rápido e sem pausa na contração.</item>
-    </string-array>
-
-    <string name="ex_crunch_name">Abdominal supra</string>
-    <string-array name="ex_crunch_steps">
-        <item>Deite de costas com os joelhos flexionados e os pés apoiados no chão.</item>
-        <item>Cruze os braços no peito ou apoie as mãos atrás da cabeça, sem puxá-la.</item>
-        <item>Contraia o abdômen tirando as escápulas do chão.</item>
-        <item>Desça devagar, sem relaxar totalmente o abdômen.</item>
-    </string-array>
-    <string-array name="ex_crunch_mistakes">
-        <item>Puxar o pescoço com as mãos.</item>
-        <item>Subir com impulso em vez de contrair o abdômen.</item>
-        <item>Prender a respiração durante as repetições.</item>
-    </string-array>
-
-    <string name="ex_hip_abduction_name">Cadeira abdutora</string>
-    <string-array name="ex_hip_abduction_steps">
-        <item>Sente-se com as costas apoiadas e as almofadas por fora dos joelhos.</item>
-        <item>Segure as pegadas laterais e mantenha o quadril firme no banco.</item>
-        <item>Afaste as pernas o máximo possível, contraindo a lateral dos glúteos.</item>
-        <item>Volte devagar, sem deixar as placas baterem.</item>
-    </string-array>
-    <string-array name="ex_hip_abduction_mistakes">
-        <item>Usar impulso para abrir as pernas.</item>
-        <item>Tirar o quadril do banco durante o movimento.</item>
-        <item>Voltar rápido demais, perdendo a tensão.</item>
-    </string-array>
-
-    <string name="ex_preacher_curl_name">Rosca Scott</string>
-    <string-array name="ex_preacher_curl_steps">
-        <item>Sente-se no banco Scott com a parte de trás dos braços apoiada na almofada.</item>
-        <item>Segure a barra com as palmas para cima, na largura dos ombros.</item>
-        <item>Flexione os cotovelos levando a barra em direção aos ombros.</item>
-        <item>Desça devagar até quase estender os braços.</item>
-    </string-array>
-    <string-array name="ex_preacher_curl_mistakes">
-        <item>Estender totalmente e “soltar” o peso no fim da descida.</item>
-        <item>Tirar os braços da almofada para ajudar na subida.</item>
-        <item>Usar carga alta e encurtar a amplitude.</item>
-    </string-array>
-
+    <!-- Listas, busca e formulários -->
+    <string name="cd_clear_search">Limpar busca</string>
+    <string name="students_empty_all">Nenhum aluno cadastrado ainda. Toque em Novo aluno para começar.</string>
+    <string name="action_clear_filters">Limpar filtros</string>
+    <string name="dialog_discard_student_message">Os dados deste aluno ainda não foram salvos.</string>
+    <string name="editor_errors_title">Revise antes de salvar</string>
+    <string name="action_add_to_workout">Adicionar ao treino</string>
+    <string name="action_update">Atualizar</string>
+    <string name="cd_move_up">Mover %1$s para cima</string>
+    <string name="cd_move_down">Mover %1$s para baixo</string>
 </resources>

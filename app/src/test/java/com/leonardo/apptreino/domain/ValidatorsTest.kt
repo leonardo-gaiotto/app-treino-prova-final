@@ -7,8 +7,8 @@ import com.leonardo.apptreino.data.model.Goal
 import com.leonardo.apptreino.data.model.Intensity
 import com.leonardo.apptreino.data.model.Load
 import com.leonardo.apptreino.data.model.Reps
-import com.leonardo.apptreino.data.model.UiText
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -26,7 +26,9 @@ class ValidatorsTest {
     fun `aluno valido e convertido corretamente`() {
         assertTrue(StudentValidator.validate(validStudent).isEmpty())
         val student = StudentValidator.toStudent(validStudent, id = "id")
-        assertEquals(UiText.Dynamic("Maria Silva"), student.name)
+        assertNotNull(student)
+        student ?: return
+        assertEquals("Maria Silva", student.name)
         assertEquals(65.5, student.weightKg, 0.001)
         assertNull(student.notes) // observação vazia vira null
     }
@@ -98,9 +100,11 @@ class ValidatorsTest {
     fun `prescricao valida e convertida corretamente`() {
         assertTrue(PrescriptionValidator.validate(validPrescription).isEmpty())
         val exercise = PrescriptionValidator.toPrescription(validPrescription, "p1", "bench_press")
+        assertNotNull(exercise)
+        exercise ?: return
         assertEquals(Reps.Range(8, 10), exercise.reps)
         assertEquals(Load.Kilograms(42.5, perSide = true), exercise.load)
-        assertEquals(UiText.Dynamic("Controle a descida"), exercise.coachNote)
+        assertEquals("Controle a descida", exercise.coachNote)
     }
 
     @Test
@@ -122,8 +126,8 @@ class ValidatorsTest {
         val plank = validPrescription.copy(isIsometric = true, seconds = "45", load = "", isBodyWeight = true)
         assertTrue(PrescriptionValidator.validate(plank).isEmpty())
         val exercise = PrescriptionValidator.toPrescription(plank, "p2", "plank")
-        assertEquals(Reps.Duration(45), exercise.reps)
-        assertEquals(Load.BodyWeight, exercise.load)
+        assertEquals(Reps.Duration(45), exercise?.reps)
+        assertEquals(Load.BodyWeight, exercise?.load)
     }
 
     // ------------------------------------------------------------------ Cardio
@@ -132,9 +136,26 @@ class ValidatorsTest {
     fun `cardio valido e invalido`() {
         val valid = CardioInput(CardioType.BIKE, "20", Intensity.LIGHT, "")
         assertTrue(CardioValidator.validate(valid).isEmpty())
-        assertEquals(20, CardioValidator.toCardio(valid, "c1").durationMinutes)
+        assertEquals(20, CardioValidator.toCardio(valid, "c1")?.durationMinutes)
 
         val errors = CardioValidator.validate(CardioInput(null, "0", null, ""))
         assertEquals(setOf(CardioField.TYPE, CardioField.DURATION, CardioField.INTENSITY), errors.keys)
+    }
+
+    // ------------------------------------------------------------------ Valores opcionais
+
+    @Test
+    fun `entrada invalida nao vira objeto (retorna null)`() {
+        assertNull(StudentValidator.toStudent(validStudent.copy(age = ""), id = "id"))
+        assertNull(PrescriptionValidator.toPrescription(validPrescription.copy(sets = ""), "p", "bench_press"))
+        assertNull(CardioValidator.toCardio(CardioInput(null, "10", Intensity.HIGH, ""), "c"))
+    }
+
+    @Test
+    fun `observacoes preenchidas sao mantidas sem espacos nas pontas`() {
+        val student = StudentValidator.toStudent(validStudent.copy(notes = "  Joelho sensível  "), id = "id")
+        assertEquals("Joelho sensível", student?.notes)
+        val cardio = CardioValidator.toCardio(CardioInput(CardioType.BIKE, "20", Intensity.LIGHT, "   "), "c1")
+        assertNull(cardio?.note)
     }
 }
